@@ -126,22 +126,41 @@ def first_para_dropcap(text):
 # Framework diagram, drawn rather than fetched: four stacked bars whose width
 # carries the meaning, so it still reads in greyscale.
 def diagram_svg():
+    """Paired bars: revenue against hours, one pair per activity.
+
+    The first version put a SHARE OF HOURS heading at the top right with
+    nothing beneath it, and left the hours bar thin, pale and unlabelled, so
+    the comparison the figure exists to make was the one thing you could not
+    read. Both series are now the same weight, both carry their number, and a
+    legend says which is which.
+    """
     rows = [('Large-Format Signage', 41, 12),
             ('Carton And Packaging', 28, 22),
             ('Flyers And Short Run', 17, 24),
             ('Branded Stationery', 4, 19)]
-    h = 30
-    out = [f'<svg viewBox="0 0 520 {len(rows) * h + 46}" xmlns="http://www.w3.org/2000/svg" role="img">']
-    out.append('<text x="0" y="11" class="dk">SHARE OF REVENUE</text>')
-    out.append('<text x="300" y="11" class="dk">SHARE OF HOURS</text>')
+    X0, SCALE, RH = 158, 6.4, 40
+    W = 520
+    H = 30 + len(rows) * RH
+    out = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img">']
+
+    out.append('<rect x="158" y="3" width="9" height="9" class="bar"/>')
+    out.append('<text x="172" y="11" class="dk">SHARE OF REVENUE</text>')
+    out.append('<rect x="296" y="3" width="9" height="9" class="bar2"/>')
+    out.append('<text x="310" y="11" class="dk">SHARE OF HOURS</text>')
+
     for i, (label, rev, hrs) in enumerate(rows):
-        y = 28 + i * h
-        out.append(f'<text x="0" y="{y + 8}" class="dl">{label}</text>')
-        out.append(f'<rect x="196" y="{y}" width="{rev * 1.6:.1f}" height="11" class="bar"/>')
-        out.append(f'<text x="{196 + rev * 1.6 + 6:.1f}" y="{y + 9}" class="dv">{rev}%</text>')
-        out.append(f'<rect x="196" y="{y + 13}" width="{hrs * 1.6:.1f}" height="4" class="bar2"/>')
+        y = 28 + i * RH
+        out.append(f'<text x="0" y="{y + 15}" class="dl">{label}</text>')
+        out.append(f'<line x1="{X0}" y1="{y - 3}" x2="{X0}" y2="{y + 25}" class="axis"/>')
+        for j, (val, cls) in enumerate(((rev, 'bar'), (hrs, 'bar2'))):
+            by = y + j * 13
+            out.append(f'<rect x="{X0}" y="{by}" width="{max(val * SCALE, 1.5):.1f}" '
+                       f'height="10" class="{cls}"/>')
+            out.append(f'<text x="{X0 + val * SCALE + 6:.1f}" y="{by + 8.4:.1f}" '
+                       f'class="dv {cls}v">{val}%</text>')
+    out.append(f'<line x1="0" y1="{H - 1}" x2="{W}" y2="{H - 1}" class="axis"/>')
     out.append('</svg>')
-    return '\n'.join(out)
+    return chr(10).join(out)
 
 
 HTML = f"""<!DOCTYPE html>
@@ -306,7 +325,10 @@ HTML = f"""<!DOCTYPE html>
   .dl {{ font-family: 'Archivo', sans-serif; font-size: 8.4px; font-weight: 500; fill: #3b342a; }}
   .dv {{ font-family: 'Archivo', sans-serif; font-size: 8px; font-weight: 700; fill: #8a6508; }}
   .bar {{ fill: #c9a227; }}
-  .bar2 {{ fill: #cdc3b1; }}
+  .bar2 {{ fill: #b9ab8f; }}
+  .axis {{ stroke: #ddd3c0; stroke-width: .8; }}
+  .barv {{ fill: #8a6508; }}
+  .bar2v {{ fill: #7d7158; }}
   .fnum {{
     font-weight: 700; color: #8a6508; letter-spacing: .1em; text-transform: uppercase;
   }}
@@ -411,9 +433,10 @@ HTML = f"""<!DOCTYPE html>
   <figure>
     {diagram_svg()}
     <figcaption><span class="fnum">Figure 4.1</span>&#8195;Eleven activities,
-    top four shown. The gold bar is share of revenue, the grey bar beneath it
-    share of hours. Stationery, the line the founder described first to anyone
-    who asked, is the one at the bottom.</figcaption>
+    the top four by revenue shown. Read each pair against itself: signage earns
+    forty-one per cent of the revenue on twelve per cent of the hours, and
+    stationery, the line the founder described first to anyone who asked, earns
+    four on nineteen.</figcaption>
   </figure>
 
   <div class="case">

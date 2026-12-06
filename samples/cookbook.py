@@ -67,7 +67,7 @@ R1_ING = [
     ('2 tbsp', 'tomato paste'),
     ('1 tsp', 'dried thyme'),
     ('2', 'bay leaves'),
-    ('', 'Salt, to taste and then a little more'),
+    ('', 'Salt, to taste, then a little more'),
 ]
 R1_STEPS = [
     'Blend the peppers, scotch bonnets, two onions and the tomatoes until smooth. Add no water; if the blender complains, work in two batches rather than loosening it.',
@@ -90,7 +90,7 @@ R2_ING = [
     ('2', 'scotch bonnets, whole and pricked'),
     ('1 handful', 'scent leaf, or basil'),
     ('1', 'stock cube'),
-    ('1.2 l', 'water'),
+    ('1.2 litres', 'water'),
     ('', 'Salt'),
 ]
 R2_STEPS = [
@@ -225,14 +225,21 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
      page while an inch of the current one sits empty. Keep the row whole. */
   .cols {{ display: flex; gap: 24pt; margin-top: 15pt; align-items: flex-start;
            break-inside: avoid; }}
-  .ing {{ width: 2.0in; flex: none; }}
+  .ing {{ width: 1.98in; flex: none; }}
   .ing h3, .steps-h {{
     font-family: 'Archivo', sans-serif; font-size: 6.8pt; font-weight: 700;
     letter-spacing: .2em; text-transform: uppercase; color: #8a6508; margin: 0 0 9pt;
   }}
-  .ing table {{ width: 100%; border-collapse: collapse; }}
-  .ing td {{ vertical-align: top; padding: 0 0 6pt; font-size: 9.2pt; line-height: 1.4; }}
-  .ing td.q {{ width: 46pt; font-weight: 600; font-variant-numeric: tabular-nums; }}
+  /* Quantity runs inline with the item, hanging-indented. A separate quantity
+     column looks like a table with a hole in it: "6" leaves two-thirds of the
+     column empty, and an item with no quantity leaves the slot blank. */
+  .ing ul {{ list-style: none; margin: 0; padding: 0; }}
+  .ing li {{
+    font-size: 9.3pt; line-height: 1.42; padding: 0 0 6.5pt 9pt;
+    text-indent: -9pt;
+  }}
+  .ing li b {{ font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }}
+  .ing li i {{ font-style: normal; color: #5a5146; }}
   .method {{ flex: 1; }}
   ol.steps {{ margin: 0; padding: 0; list-style: none; counter-reset: st; }}
   ol.steps li {{
@@ -335,7 +342,7 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
   <div class="cols">
     <div class="ing">
       <h3>Ingredients</h3>
-      <table>{''.join(f'<tr><td class="q">{q}</td><td>{d}</td></tr>' for q, d in R1_ING)}</table>
+      <ul>{''.join(f'<li><b>{q}</b> {d}</li>' if q else f'<li><i>{d}</i></li>' for q, d in R1_ING)}</ul>
       <div class="note"><b>If In Doubt</b>{R1_NOTE}</div>
     </div>
     <div class="method">
@@ -359,7 +366,7 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
   <div class="cols">
     <div class="ing">
       <h3>Ingredients</h3>
-      <table>{''.join(f'<tr><td class="q">{q}</td><td>{d}</td></tr>' for q, d in R2_ING)}</table>
+      <ul>{''.join(f'<li><b>{q}</b> {d}</li>' if q else f'<li><i>{d}</i></li>' for q, d in R2_ING)}</ul>
       <figure style="margin-top:16pt">
         <img src="{img('dried-fish')}" alt="" style="height:1.7in">
         <figcaption>Dried fish, hung rather than bagged.</figcaption>
