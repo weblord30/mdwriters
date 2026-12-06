@@ -1,0 +1,399 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa } from '../data/site.js';
+import {
+  books, addons, publishingSupport, services, editing, express,
+  revisions, bulk, loyalty, translationVolume, naira, QUOTE,
+} from '../data/pricing.js';
+
+const groups = [...new Set(books.map((b) => b.group))];
+const money = (v) => (Array.isArray(v) ? `₦${v[0].toLocaleString()} – ₦${v[1].toLocaleString()}` : naira(v));
+---
+
+<Base
+  title="Pricing"
+  description="Every price, in the open. Books from ₦8,000 Standard and ₦16,000 Premium. Bulk discounts from five titles. No hidden fees."
+>
+
+  <PageHero
+    eyebrow="Pricing"
+    title="Every Price, <em>in the Open</em>"
+    lede="No quotes you have to ask for, except where a real conversation genuinely changes the number. Bulk discounts and returning-client credit are shown here too, not saved for people who think to haggle."
+  />
+
+  <!-- ============ BOOKS ============ -->
+  <section class="section" id="books">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Books</p>
+        <h2>Standard and Premium</h2>
+        <p class="lede">
+          Standard is the finished manuscript with its maps and images, cleanly
+          typeset. Premium is that book fully designed, with cartography,
+          licensed photography, a real index and a spine-exact cover wrap.
+        </p>
+      </div>
+
+      {groups.map((g) => (
+        <div class="tblock reveal">
+          <h3 class="tblock__h">{g}</h3>
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th scope="col">Book</th>
+                <th scope="col" class="ta-r">Standard</th>
+                <th scope="col" class="ta-r">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              {books.filter((b) => b.group === g).map((b) => (
+                <tr>
+                  <th scope="row">
+                    <span class="ptable__n">{b.name}</span>
+                    {b.note && <span class="ptable__note">{b.note}</span>}
+                  </th>
+                  <td class="ta-r" class:list={[{ 'is-quote': b.standard === QUOTE }]}>{naira(b.standard)}</td>
+                  <td class="ta-r" class:list={[{ 'is-quote': b.premium === QUOTE }]}>{naira(b.premium)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+
+      <p class="note reveal">
+        Memoirs are scoped with you rather than priced off a list. They vary more
+        than any other book we write, and quoting one blind would be a guess.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ BULK ============ -->
+  <section class="section section--sink" id="bulk">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Bulk</p>
+        <h2>Ordering Several at Once</h2>
+        <p class="lede">{bulk.rule}</p>
+      </div>
+
+      <div class="bulkgrid">
+        <table class="ptable reveal">
+          <thead>
+            <tr>
+              <th scope="col">Titles In One Order</th>
+              <th scope="col" class="ta-r">Standard</th>
+              <th scope="col" class="ta-r">Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bulk.rows.map((r) => (
+              <tr>
+                <th scope="row"><span class="ptable__n">{r.titles}</span></th>
+                <td class="ta-r">{r.standard}</td>
+                <td class="ta-r">{r.premium}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <aside class="card card--capped reveal">
+          <p class="label">Returning Clients</p>
+          <h3 class="aside__h">{loyalty.headline}</h3>
+          <p class="muted">{loyalty.body}</p>
+          <p class="faint aside__fn">{loyalty.footnote}</p>
+        </aside>
+      </div>
+
+      <p class="note reveal">{bulk.premiumNote}</p>
+    </div>
+  </section>
+
+  <!-- ============ ADD-ONS ============ -->
+  <section class="section" id="addons">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Add-Ons</p>
+        <h2>Bolt On Whatever You Need</h2>
+        <p class="lede">Pick them one at a time. Nothing here is compulsory.</p>
+      </div>
+
+      <div class="grid grid-2 gap-lg">
+        <ul class="plist reveal">
+          {addons.map((a) => (
+            <li class="prow">
+              <div>
+                <p class="prow__n">{a.name}</p>
+                <p class="prow__note">{a.note}</p>
+              </div>
+              <p class="prow__p">{money(a.price)}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="reveal">
+          <div class="card card--capped support" id="support">
+            <p class="label">Publishing Support</p>
+            <h3 class="aside__h">{naira(publishingSupport.each)} each, or {naira(publishingSupport.bundle)} for all five</h3>
+            <ul class="ticks">
+              {publishingSupport.items.map((i) => <li>{i}</li>)}
+            </ul>
+            <p class="muted support__note">
+              Five at {naira(publishingSupport.each)} would be ₦15,000, so the
+              bundle saves you ₦5,000. That is the point of it.
+            </p>
+          </div>
+
+          <div class="card trans">
+            <p class="label">Translating Into Several Languages</p>
+            <ul class="plist plist--flush">
+              {translationVolume.map((t) => (
+                <li class="prow prow--tight">
+                  <p class="prow__n">{t.label}</p>
+                  <p class="prow__p prow__p--sm">{t.value}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="muted support__note">
+              The research and scoping happens once. Only the translating repeats,
+              so each extra language costs less.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section--sink">
+    <div class="shell-read">
+      <div class="section-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2>Beyond Writing the Book</h2>
+      </div>
+      <ul class="plist reveal">
+        {services.map((s) => (
+          <li class="prow">
+            <div>
+              <p class="prow__n">{s.name}</p>
+              <p class="prow__note">{s.note}</p>
+            </div>
+            <p class:list={['prow__p', { 'prow__p--quote': s.price === QUOTE }]}>{naira(s.price)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EDITING ============ -->
+  <section class="section" id="editing">
+    <div class="shell-read">
+      <div class="section-head reveal">
+        <p class="eyebrow">Editing</p>
+        <h2>Editing and Rewriting</h2>
+        <p class="lede">{editing.note}</p>
+      </div>
+      <table class="ptable reveal">
+        <thead>
+          <tr>
+            <th scope="col">Length</th>
+            <th scope="col" class="ta-r">Polish</th>
+            <th scope="col" class="ta-r">Full Rewrite</th>
+          </tr>
+        </thead>
+        <tbody>
+          {editing.rows.map((r) => (
+            <tr>
+              <th scope="row"><span class="ptable__n">{r.pages} pages</span></th>
+              <td class="ta-r">{naira(r.polish)}</td>
+              <td class="ta-r">{naira(r.rewrite)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ REVISIONS + EXPRESS ============ -->
+  <section class="section section--sink" id="revisions">
+    <div class="shell">
+      <div class="grid grid-2 gap-lg">
+        <div class="reveal">
+          <p class="eyebrow">Revisions</p>
+          <h2 class="half__h">{revisions.headline}</h2>
+          <ul class="plist">
+            {revisions.rows.map((r) => (
+              <li class="prow prow--stack">
+                <p class="prow__n">{r.what}</p>
+                <p class="prow__p prow__p--sm">{r.cost}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">Express Delivery</p>
+          <h2 class="half__h">In a Hurry?</h2>
+          <p class="muted half__p">{express.note}</p>
+          <ul class="plist">
+            {express.rows.map((r) => (
+              <li class="prow prow--tight">
+                <p class="prow__n">{r.band}</p>
+                <p class="prow__p prow__p--sm">{r.fee}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TERMS ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Fine Print</p>
+        <h2>Nothing Hidden Down Here</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal"><h3 class="fp__h">Half to Start</h3><p class="muted">50% up front, 50% on delivery. The files are shared the moment the balance clears.</p></div>
+        <div class="card reveal"><h3 class="fp__h">Your Book, Your Name</h3><p class="muted">Full authorship transfers to you on final payment. We take no byline and no credit, ever.</p></div>
+        <div class="card reveal"><h3 class="fp__h">Delivered Privately</h3><p class="muted">Files are shared with your email address alone. Nobody else can open them, including us after handover.</p></div>
+        <div class="card reveal"><h3 class="fp__h">Corrections Are Free</h3><p class="muted">Typos and small fixes cost nothing, with no limit and no deadline. Rewrites are new work.</p></div>
+        <div class="card reveal"><h3 class="fp__h">Prices Are Naira</h3><p class="muted">Every figure here is in naira for clients in Nigeria. International pricing is quoted separately.</p></div>
+        <div class="card reveal"><h3 class="fp__h">Ask Before You Pay</h3><p class="muted">If a cheaper tier does the job, we will tell you. A refund is worse business than honest advice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section section--ink">
+    <div class="shell-tight ctaband">
+      <h2 class="reveal">Tell Us the Book and We Will Price It Exactly</h2>
+      <p class="reveal">
+        These are real prices, not starting points designed to climb. Send the
+        idea and get a figure.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I would like a price for a book project')} target="_blank" rel="noopener noreferrer">Get A Price</a>
+        <a class="btn btn--lg btn--ghost ghost-on-ink" href="/services">See The Services</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .tblock + .tblock { margin-top: clamp(var(--sp-6), 5vw, var(--sp-7)); }
+  .tblock__h {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-3);
+    color: var(--accent);
+  }
+
+  .ptable { width: 100%; border-collapse: collapse; }
+  .ptable th, .ptable td { text-align: left; padding: var(--sp-4) var(--sp-3); }
+  .ptable thead th {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    border-bottom: 1px solid var(--rule);
+    padding-block: var(--sp-3);
+  }
+  .ptable tbody tr { border-bottom: 1px solid var(--rule-soft); }
+  .ptable tbody tr:hover { background: color-mix(in oklab, var(--accent) 5%, transparent); }
+  .ptable tbody th { font-weight: 500; }
+  .ptable__n { display: block; font-weight: 600; }
+  .ptable__note { display: block; font-size: var(--step--2); color: var(--fg-faint); margin-top: .15rem; }
+  .ptable td {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ptable td.is-quote {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .ta-r { text-align: right !important; }
+
+  .gap-lg { gap: clamp(var(--sp-5), 4vw, var(--sp-7)); }
+
+  .bulkgrid {
+    display: grid;
+    gap: clamp(var(--sp-5), 4vw, var(--sp-7));
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 880px) { .bulkgrid { grid-template-columns: 1fr; } }
+
+  .aside__h { font-size: var(--step-1); margin-block: var(--sp-2) var(--sp-4); }
+  .aside__fn { font-size: var(--step--2); margin-top: var(--sp-4); }
+
+  .support + .trans { margin-top: clamp(var(--sp-4), 2.5vw, var(--sp-5)); }
+  .support__note { font-size: var(--step--2); margin-top: var(--sp-4); }
+
+  .ticks { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: .55rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; font-size: var(--step--1); color: var(--fg-muted); }
+  .ticks li::before {
+    content: ''; position: absolute; left: .15rem; top: .62em;
+    width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg);
+  }
+
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .plist--flush { border-top: 0; margin-top: var(--sp-4); }
+  .prow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .prow--tight { padding-block: var(--sp-3); }
+  .prow--stack { flex-direction: column; align-items: flex-start; gap: .3rem; }
+  .prow__n { font-weight: 600; }
+  .prow__note { font-size: var(--step--2); color: var(--fg-faint); margin-top: .2rem; }
+  .prow__p {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .prow__p--sm { font-size: var(--step-0); color: var(--accent); white-space: normal; }
+  .prow__p--quote {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .half__h { font-size: var(--step-2); margin-block: var(--sp-3) var(--sp-4); max-width: 22ch; }
+  .half__p { font-size: var(--step--1); margin-bottom: var(--sp-4); }
+
+  .fp__h { font-size: var(--step-1); margin-bottom: var(--sp-3); }
+  .card p { font-size: var(--step--1); }
+
+  .note { margin-top: var(--sp-6); font-size: var(--step--1); color: var(--fg-muted); max-width: 64ch; }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); color: #f5f1ea; }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: #a9a197; }
+  .ghost-on-ink { color: #f0ece4; border-color: #3a332b; }
+  .ghost-on-ink:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+
+  @media (max-width: 620px) {
+    .ptable th, .ptable td { padding: var(--sp-3) var(--sp-2); }
+    .ptable td { font-size: var(--step-0); }
+  }
+</style>

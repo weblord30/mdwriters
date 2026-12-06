@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa } from '../data/site.js';
+
+/* Sample pieces are purpose-built for MD Writers: short, fully designed,
+   owned outright. They carry no ASIN and no pen name, so they can be shown
+   at full resolution. See PLAN.md. Until the PDFs are built, these render
+   as "in production" so the page is honest rather than empty. */
+const samples = [
+  { name: 'Cookbook Spread', kind: 'Cookbook', pages: '12 pages', copy: 'A chapter opener, two full recipes and a technique page, showing how headnotes, ingredient columns and step numbering sit together.', ready: false },
+  { name: 'Travel Guide Chapter', kind: 'Travel Guide', pages: '16 pages', copy: 'One complete destination chapter with a drawn map, framed photography with credits, an at-a-glance box and a day itinerary.', ready: false },
+  { name: 'Business Book Chapter', kind: 'Business', pages: '10 pages', copy: 'A chapter with a pull quote, a framework diagram, a case box and an end-of-chapter summary.', ready: false },
+  { name: 'Memoir Opening', kind: 'Memoir', pages: '8 pages', copy: 'A first chapter with a drop cap, a section break ornament and a photograph plate, showing how a life story is paced on the page.', ready: false },
+];
+
+const craft = [
+  { title: 'Real Cartography, Not Clip Art', copy: 'Maps are stitched from OpenStreetMap data, tinted to the book\'s own palette, and labelled in the book\'s own typefaces. Water is masked and coloured separately. Routes, pins and a compass are drawn on afterwards. Every one is credited properly.' },
+  { title: 'Spine-Exact Cover Wraps', copy: 'A cover wrap is only correct for one page count. We calculate the spine from the final interior, build the wrap to that exact width, and check it against the printer template before anything is uploaded.' },
+  { title: 'Licensed Photography, Credited', copy: 'Every photograph is traced to its licence and listed on a credits page with the licence named. No borrowed images, no silent reuse, no takedown risk after launch.' },
+  { title: 'Page-By-Page Visual Checks', copy: 'Before a book is delivered, every single page is rendered and looked at. Not spot-checked. That is how we catch a drop cap landing on a bracket, a box split across a page break, or a caption that no longer matches its photo.' },
+];
+---
+
+<Base
+  title="Portfolio"
+  description="Sample pieces and the craft behind them. Real cartography, spine-exact cover wraps, licensed photography and page-by-page visual checks."
+>
+
+  <PageHero
+    eyebrow="Portfolio"
+    title="The Work, and <em>How</em> It Is Made"
+    lede="Ghostwriting is confidential by definition, so we do not parade client books. Instead we build our own sample pieces, show them at full resolution, and explain exactly how the craft works."
+  />
+
+  <!-- ============ WHY ============ -->
+  <section class="section">
+    <div class="shell-read">
+      <div class="why reveal">
+        <p class="eyebrow">A Note On This Page</p>
+        <h2 class="why__h">Why You Will Not See Client Names Here</h2>
+        <p class="muted why__p">
+          When we ghostwrite a book, the author's name goes on the cover and ours
+          goes nowhere. That promise is worth nothing if we then put their title
+          in our portfolio to win the next job.
+        </p>
+        <p class="muted why__p">
+          So the samples below were written and designed by us, for us. Nobody
+          commissioned them and no author's privacy pays for them. What they show
+          is the standard, which is the only thing a portfolio is really for.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SAMPLES ============ -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Sample Pieces</p>
+        <h2>Short, Designed, Downloadable</h2>
+        <p class="lede">
+          One for each kind of book we write most, so you can see the finish
+          before you commit to anything.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        {samples.map((s) => (
+          <article class="card sample reveal">
+            <div class="sample__top">
+              <span class="badge badge--quiet">{s.kind}</span>
+              <span class="faint sample__pages">{s.pages}</span>
+            </div>
+            <h3 class="sample__h">{s.name}</h3>
+            <p class="muted sample__p">{s.copy}</p>
+            {s.ready
+              ? <a class="link" href="#">Download The Sample &rarr;</a>
+              : <p class="sample__soon"><span class="dot" aria-hidden="true"></span> In production</p>}
+          </article>
+        ))}
+      </div>
+
+      <p class="note reveal">
+        Want to see one before it is published here? Ask and we will send what
+        is ready.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ CRAFT ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Craft</p>
+        <h2>What Premium Actually Means</h2>
+        <p class="lede">
+          Four things that separate a book that looks self-published from one
+          that does not.
+        </p>
+      </div>
+
+      <div class="craft">
+        {craft.map((c, i) => (
+          <article class="craft__row reveal">
+            <span class="craft__n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="craft__h">{c.title}</h3>
+              <p class="muted craft__p">{c.copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section section--ink">
+    <div class="shell-tight ctaband">
+      <h2 class="reveal">Want This Standard on Your Book?</h2>
+      <p class="reveal">
+        Tell us what you are writing and we will show you exactly what the
+        Premium tier would do with it.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I saw your portfolio and want to discuss a book')} target="_blank" rel="noopener noreferrer">Start A Project</a>
+        <a class="btn btn--lg btn--ghost ghost-on-ink" href="/pricing">See Pricing</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .why__h { font-size: var(--step-3); margin-block: var(--sp-3) var(--sp-4); max-width: 24ch; }
+  .why__p { max-width: 64ch; }
+  .why__p + .why__p { margin-top: var(--sp-4); }
+
+  .sample { display: flex; flex-direction: column; }
+  .sample__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .sample__pages { font-size: var(--step--2); }
+  .sample__h { font-size: var(--step-2); margin-block: var(--sp-4) var(--sp-3); }
+  .sample__p { font-size: var(--step-0); margin-bottom: var(--sp-5); }
+  .sample__soon {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .craft { display: grid; }
+  .craft__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(var(--sp-4), 3vw, var(--sp-6));
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--rule);
+  }
+  .craft__row:last-child { border-bottom: 1px solid var(--rule); }
+  .craft__n {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 2.4ch;
+  }
+  .craft__h { font-size: var(--step-1); }
+  .craft__p { margin-top: .5rem; font-size: var(--step-0); max-width: 70ch; }
+
+  .note { margin-top: var(--sp-6); font-size: var(--step--1); color: var(--fg-muted); }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); color: #f5f1ea; }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: #a9a197; }
+  .ghost-on-ink { color: #f0ece4; border-color: #3a332b; }
+  .ghost-on-ink:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+</style>

@@ -1,0 +1,33 @@
+---
+const { eyebrow, title, lede } = Astro.props;
+---
+
+<section class="phero">
+  <div class="shell">
+    {eyebrow && <p class="eyebrow reveal">{eyebrow}</p>}
+    <h1 class="phero__h reveal" set:html={title} />
+    {lede && <p class="lede phero__lede reveal">{lede}</p>}
+    <div class="ornament ornament--short phero__orn reveal"><span>&#9670;</span></div>
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    padding-block: clamp(var(--sp-7), 7vw, var(--sp-8)) 0;
+    overflow: hidden;
+  }
+  .phero::before {
+    content: '';
+    position: absolute;
+    inset: -40% -5% auto 55%;
+    height: 110%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--gold) 13%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .phero > .shell { position: relative; }
+  .phero__h { margin-top: var(--sp-4); font-size: var(--step-5); max-width: 19ch; }
+  .phero__h :global(em) { font-style: italic; color: var(--accent); font-weight: 500; }
+  .phero__lede { margin-top: var(--sp-5); }
+  .phero__orn { margin-top: clamp(var(--sp-6), 5vw, var(--sp-7)); }
+</style>

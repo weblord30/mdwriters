@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa, site } from '../data/site.js';
+
+const values = [
+  { h: 'Your Name, Not Ours', p: 'Full authorship transfers to you on final payment. We take no byline, keep no credit, and never list your title as ours.' },
+  { h: 'Confidential By Default', p: 'Your manuscript is not shown to anyone. Files are shared with your email address alone, not posted to a public link.' },
+  { h: 'Honest Before Paid', p: 'If a cheaper tier does the job, we say so. If the idea will not sell, we say that too, before you pay rather than after.' },
+  { h: 'Corrections Are Free', p: 'Typos and small fixes cost nothing, with no limit and no deadline. We would rather the book be right than bill you for a comma.' },
+  { h: 'Delivered When Promised', p: 'The deadline is agreed before work starts and we do not quietly move it. If something slips, you hear it from us first.' },
+  { h: 'We Use What We Sell', p: 'Every technique on this site comes from publishing our own catalogue. We are not reselling a course we took.' },
+];
+---
+
+<Base
+  title="About"
+  description="A Lagos ghostwriting and publishing house. How we work, what we promise, and why we built our own tools."
+>
+
+  <PageHero
+    eyebrow="About"
+    title="A Publishing House That <em>Writes</em>"
+    lede="MD Writers is a ghostwriting and publishing house based in Lagos, working with authors, founders, students and creators anywhere."
+  />
+
+  <section class="section">
+    <div class="shell-read">
+      <div class="story reveal">
+        <p class="story__p">
+          Most ghostwriting outfits are writing shops. They hand you a manuscript
+          and the rest is your problem: the cover, the formatting, the keywords,
+          the upload, the silence after launch when nothing sells.
+        </p>
+        <p class="story__p">
+          We publish our own books. That means we have sat with the parts
+          everybody else hands back. Spine widths that are wrong by a
+          hundredth of an inch. Keywords that waste all seven boxes repeating
+          the title. A beautiful cover that disappears at thumbnail size, which
+          is the only size that matters on Amazon.
+        </p>
+        <p class="story__p">
+          Learning those the hard way, on our own catalogue, is what we actually
+          sell. The writing is the part everyone offers. Knowing what happens
+          after the writing is the part that decides whether the book earns
+          anything.
+        </p>
+        <p class="story__p">
+          We built our own research tool, <a class="link" href="/pubmate">PubMate</a>,
+          because we needed one. We partner with
+          <a class="link" href="/academic">Redye Studio</a> on project builds
+          because students deserve a system that runs, not just a document that
+          describes one.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Promise</p>
+        <h2>Six Things, and We Hold to Them</h2>
+      </div>
+      <div class="grid grid-3">
+        {values.map((v) => (
+          <article class="card reveal">
+            <h3 class="v__h">{v.h}</h3>
+            <p class="muted v__p">{v.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="shell-tight ctaband">
+      <div class="ornament ornament--center ornament--short reveal"><span>&#9670;</span></div>
+      <h2 class="reveal" style="margin-top:var(--sp-5)">Let's Talk About Your Book</h2>
+      <p class="reveal">
+        No form filling required. Send a message and describe the idea however
+        it comes out.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I want to talk about a project')} target="_blank" rel="noopener noreferrer">Chat On WhatsApp</a>
+        <a class="btn btn--lg btn--ghost ghost-on-ink" href="/contact">Send A Message</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .story__p { font-size: var(--step-1); line-height: 1.75; color: var(--fg-muted); }
+  .story__p + .story__p { margin-top: var(--sp-5); }
+  .story__p:first-child { color: var(--fg); }
+
+  .v__h { font-size: var(--step-1); margin-bottom: var(--sp-3); }
+  .v__p { font-size: var(--step-0); }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); color: #f5f1ea; }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: #a9a197; }
+  .ghost-on-ink { color: #f0ece4; border-color: #3a332b; }
+  .ghost-on-ink:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+</style>

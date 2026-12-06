@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa, site } from '../data/site.js';
+---
+
+<Base
+  title="Contact"
+  description="Talk to MD Writers about your book, your tools, or your project. WhatsApp for a fast answer, or send the details here."
+>
+
+  <PageHero
+    eyebrow="Contact"
+    title="Tell Us What You Want <em>to Make</em>"
+    lede="Describe it however it comes out. You will get an honest read on whether it will work and what it will cost, before you commit to anything."
+  />
+
+  <section class="section">
+    <div class="shell">
+      <div class="cgrid">
+
+        <!-- form -->
+        <div class="reveal">
+          <form
+            class="form"
+            action="https://formspree.io/f/mlgwewla"
+            method="POST"
+            id="contactForm"
+          >
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+            <input type="hidden" name="_subject" value="New enquiry from mdwriters.com" />
+
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" required autocomplete="name" placeholder="Full Name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Or WhatsApp <span class="opt">Optional</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 ..." />
+            </div>
+
+            <div class="field">
+              <label for="kind">What Do You Need?</label>
+              <select id="kind" name="kind">
+                <option>A Book Written</option>
+                <option>Editing Or Rewriting</option>
+                <option>A Cover Or Publishing Help</option>
+                <option>A Translated Edition</option>
+                <option>Academic Writing Or A Project</option>
+                <option>PubMate Access</option>
+                <option>Something Else</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Tell Us About It</label>
+              <textarea id="message" name="message" rows="6" required placeholder="The Idea, Roughly How Long It Should Be, and When You Need It."></textarea>
+            </div>
+
+            <button class="btn btn--lg form__send" type="submit">Send Message</button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form__fine">
+              We reply to everything. Your details are never shared or sold.
+            </p>
+          </form>
+        </div>
+
+        <!-- aside -->
+        <aside class="reveal">
+          <div class="card card--capped">
+            <p class="label">Fastest Route</p>
+            <h2 class="cx__h">WhatsApp</h2>
+            <p class="muted cx__p">
+              Most projects start with a two-minute conversation. Messages are
+              usually answered the same day.
+            </p>
+            <a class="btn" href={wa('Hi MD Writers, I want to discuss a project')} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          </div>
+
+          <div class="card cx__card">
+            <p class="label">Email</p>
+            <p class="cx__val"><a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p class="faint cx__note">Finished work is delivered from this address.</p>
+          </div>
+
+          <div class="card cx__card">
+            <p class="label">Where We Are</p>
+            <p class="cx__val">{site.location}</p>
+            <p class="faint cx__note">Working with clients anywhere.</p>
+          </div>
+
+          <div class="card cx__card">
+            <p class="label">Before You Ask</p>
+            <ul class="faq">
+              <li><strong>Do You Take My Name Off It?</strong> Your name goes on it. Ours never appears.</li>
+              <li><strong>How Do I Pay?</strong> Half to start, half on delivery.</li>
+              <li><strong>How Are Files Sent?</strong> Shared privately with your email address alone.</li>
+              <li><strong>What if I Need Changes?</strong> Corrections are always free.</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .cgrid {
+    display: grid;
+    gap: clamp(var(--sp-5), 4vw, var(--sp-7));
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } }
+
+  .form { display: grid; gap: var(--sp-5); }
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+
+  .field { display: grid; gap: .5rem; }
+  .field label {
+    font-size: var(--step--2);
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .opt {
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: none;
+    color: var(--fg-faint);
+    opacity: .75;
+    margin-left: .4rem;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: .85rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    color: var(--fg);
+    font-size: var(--step-0);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .field textarea { resize: vertical; min-height: 150px; line-height: 1.65; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--fg-faint); opacity: .8; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+
+  .form__send { justify-self: start; }
+  .form__status { font-size: var(--step--1); min-height: 1.4em; }
+  .form__status.is-ok { color: var(--accent); font-weight: 600; }
+  .form__status.is-err { color: #c0392b; font-weight: 600; }
+  .form__fine { font-size: var(--step--2); color: var(--fg-faint); }
+
+  .cx__h { font-size: var(--step-2); margin-block: var(--sp-2) var(--sp-3); }
+  .cx__p { font-size: var(--step-0); margin-bottom: var(--sp-5); }
+  .cx__card { margin-top: clamp(var(--sp-4), 2.5vw, var(--sp-5)); }
+  .cx__val { margin-top: var(--sp-3); font-size: var(--step-0); word-break: break-word; }
+  .cx__note { font-size: var(--step--2); margin-top: .35rem; }
+
+  .faq { list-style: none; margin: var(--sp-4) 0 0; padding: 0; display: grid; gap: var(--sp-4); }
+  .faq li { font-size: var(--step-0); color: var(--fg-muted); }
+  .faq strong { display: block; color: var(--fg); font-weight: 600; margin-bottom: .2rem; }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'form__status';
+    status.textContent = '';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        status.className = 'form__status is-ok';
+        status.textContent = 'Sent. We will come back to you shortly.';
+      } else {
+        status.className = 'form__status is-err';
+        status.textContent = 'That did not go through. Please try WhatsApp instead.';
+      }
+    } catch {
+      status.className = 'form__status is-err';
+      status.textContent = 'Network problem. Please try WhatsApp instead.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+</script>

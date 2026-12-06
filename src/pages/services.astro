@@ -1,0 +1,297 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { wa } from '../data/site.js';
+import { tiers, naira, services, QUOTE } from '../data/pricing.js';
+
+const writing = [
+  { icon: 'book', name: 'Memoir & Autobiography', copy: 'Your life, structured and written so it reads like a book rather than a transcript. We interview you, shape the arc, and keep your voice on every page.', from: 'On request' },
+  { icon: 'pot', name: 'Cookbooks', copy: 'Recipes written clearly enough to cook from, with headnotes that give each dish a reason to exist. 55 or 100 recipes, with or without an image for every one.', from: '₦8,000' },
+  { icon: 'compass', name: 'Travel Guides', copy: 'Real guidance, not recycled listicles. Pictures and a map come as standard, and Premium gets cartography drawn specifically for your book.', from: '₦10,000' },
+  { icon: 'briefcase', name: 'Business & Non-Fiction', copy: 'The book that makes people take you seriously. Structured for credibility, written to be quoted, built to open doors.', from: '₦15,000' },
+  { icon: 'sprout', name: 'Self Help', copy: 'A clear promise, a method readers can follow, and chapters that actually change something. No padding.', from: '₦10,000' },
+  { icon: 'kite', name: "Children's Books", copy: 'Three ways to do it: word-led, image-led, or fully immersive graphics. We help you pick the one your story needs.', from: '₦15,000' },
+  { icon: 'stethoscope', name: 'Medical Books', copy: 'Clinical material written accurately and readably, with consistent terminology throughout and careful fact-checking.', from: '₦25,000' },
+  { icon: 'ruler', name: 'Study Guides', copy: 'Revision material that teaches rather than lists. Worked examples, summaries and questions that match how exams are actually set.', from: '₦25,000' },
+  { icon: 'wrench', name: 'Product Guides & Manuals', copy: 'Instructions people can follow without calling support. Clear sequence, clear language, clear diagrams.', from: '₦15,000' },
+];
+
+const craft = [
+  { icon: 'pen', name: 'Editing & Rewriting', copy: 'From a polish that tidies your draft to a full rewrite that keeps your ideas and replaces the prose. Priced by length, not by guesswork.', href: '/pricing#editing' },
+  { icon: 'palette', name: 'Book Cover Design', copy: 'Genre-matched covers that work at thumbnail size, where the buying decision actually happens. Print and digital.', href: '/pricing#addons' },
+  { icon: 'layers', name: 'KDP Publishing Support', copy: 'Formatting, keywords, categories, blurb and the upload itself. Take one piece or the whole thing for less than the parts.', href: '/pricing#support' },
+  { icon: 'globe', name: 'Translated Editions', copy: 'A second edition in another language is a second listing and a second audience. Cheaper per language the more you do at once.', href: '/pricing#addons' },
+  { icon: 'mic', name: 'Audiobook Script Adaptation', copy: 'Your book re-paced for the ear, marked up for narration, with pronunciation notes where they are needed.', href: '/pricing' },
+  { icon: 'cap', name: 'Online Course & eBook Creation', copy: 'Turn what you know into something sellable. Modules, scripts, slides and a workbook.', href: '/pricing' },
+  { icon: 'target', name: 'Personal Branding & LinkedIn', copy: 'Author bio, positioning and profile copy, plus a starter set of posts so the account does not go quiet after week one.', href: '/pricing' },
+  { icon: 'trending', name: 'Book Marketing & Launch', copy: 'A launch plan, listing optimisation and promotion. Often includes a promo site, built with Redye Studio.', href: '/contact' },
+  { icon: 'board', name: 'Formatting & Publishing Training', copy: 'Learn to do it yourself. One to one, or a workshop for your group. Scoped and priced after we talk.', href: '/contact' },
+];
+---
+
+<Base
+  title="Services"
+  description="Ghostwriting, editing, cover design, KDP publishing support and translated editions. Two tiers on every book: Standard from ₦8,000, Premium from ₦16,000."
+>
+
+  <PageHero
+    eyebrow="Done For You"
+    title="Everything Between <em>an Idea</em> and a Published Book"
+    lede="You can hand us the whole thing or just the part you are stuck on. Every book comes in two tiers, and nothing is written by anyone but us."
+  />
+
+  <!-- ============ TIERS ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Two Tiers</p>
+        <h2>Same Book. Different Finish.</h2>
+        <p class="lede">
+          Standard is a complete, correct book. Premium is that book designed to
+          the standard of a title you would pick up in a shop.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        {Object.entries(tiers).map(([key, t]) => (
+          <article class:list={['card tier', { 'card--capped': key === 'premium' }]}>
+            <div class="reveal">
+              {key === 'premium' && <span class="badge tier__badge">Signature</span>}
+              <p class="label">{t.name}</p>
+              <h3 class="tier__h">{t.tagline}</h3>
+              <p class="muted">{t.blurb}</p>
+              <ul class="ticks">
+                {t.includes.map((i) => <li>{i}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="note reveal">
+        Premium runs at roughly twice Standard. A cookbook at ₦12,000 becomes
+        ₦24,000 designed. <a class="link" href="/pricing">See every price &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS WE WRITE ============ -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Books We Write</p>
+        <h2>What Kind of Book Is It?</h2>
+        <p class="lede">
+          If yours is not on this list, it is still probably something we do.
+          Ask.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {writing.map((s) => (
+          <article class="card svc reveal">
+            <div class="card__icon"><Icon name={s.icon} /></div>
+            <h3 class="svc__h">{s.name}</h3>
+            <p class="muted svc__p">{s.copy}</p>
+            <p class="svc__from"><span>From</span> {s.from}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CRAFT SERVICES ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Around The Book</p>
+        <h2>The Parts That Decide Whether It Sells</h2>
+        <p class="lede">
+          A good manuscript with a bad cover and no keywords does not sell. These
+          are the pieces that carry it the rest of the way.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {craft.map((s) => (
+          <article class="card svc reveal">
+            <div class="card__icon"><Icon name={s.icon} /></div>
+            <h3 class="svc__h">{s.name}</h3>
+            <p class="muted svc__p">{s.copy}</p>
+            <a class="link svc__link" href={s.href}>Details &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE PRICES ============ -->
+  <section class="section section--sink">
+    <div class="shell-read">
+      <div class="section-head reveal">
+        <p class="eyebrow">At A Glance</p>
+        <h2>Service Prices</h2>
+      </div>
+
+      <ul class="plist reveal">
+        {services.map((s) => (
+          <li class="prow">
+            <div>
+              <p class="prow__n">{s.name}</p>
+              <p class="prow__note">{s.note}</p>
+            </div>
+            <p class:list={['prow__p', { 'prow__p--quote': s.price === QUOTE }]}>{naira(s.price)}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="note reveal">
+        Everything else, including every book type and all add-ons, is on the
+        <a class="link" href="/pricing">pricing page</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT GOES ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">How It Goes</p>
+        <h2>Five Steps, No Surprises</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">01</span><div><h3>You Talk</h3><p class="muted">Tell us the idea in your own words. We tell you honestly whether it will sell and what it will cost.</p></div></li>
+        <li class="step reveal"><span class="step__n">02</span><div><h3>We Scope It</h3><p class="muted">Length, tier, deadline and price, agreed in writing before anyone pays anything.</p></div></li>
+        <li class="step reveal"><span class="step__n">03</span><div><h3>We Write</h3><p class="muted">Half up front to start. You see the structure early so nothing goes far in the wrong direction.</p></div></li>
+        <li class="step reveal"><span class="step__n">04</span><div><h3>You Review</h3><p class="muted">Read at your own pace and send everything in one note. Corrections are free, always.</p></div></li>
+        <li class="step reveal"><span class="step__n">05</span><div><h3>You Publish</h3><p class="muted">Files delivered privately to your own email, shared with nobody else. Upload yourself or let us do it.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section section--ink">
+    <div class="shell-tight ctaband">
+      <h2 class="reveal">Not Sure Which Tier You Need?</h2>
+      <p class="reveal">
+        Describe the book and we will tell you which one it deserves, even when
+        that is the cheaper one.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I want to discuss which tier suits my book')} target="_blank" rel="noopener noreferrer">Ask On WhatsApp</a>
+        <a class="btn btn--lg btn--ghost ghost-on-ink" href="/pricing">See Pricing</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .tier { position: relative; }
+  /* Inside the card, not straddling the top rule: the gold cap ran behind it
+     and broke in two, which read as a rendering fault rather than a flourish. */
+  .tier__badge {
+    position: absolute;
+    top: clamp(var(--sp-5), 3vw, var(--sp-6));
+    right: clamp(var(--sp-5), 3vw, var(--sp-6));
+  }
+  .tier__h { margin-block: var(--sp-2) var(--sp-4); }
+  .tier .ticks { margin-top: var(--sp-5); }
+
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; font-size: var(--step--1); color: var(--fg-muted); }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: .15rem; top: .62em;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .note {
+    margin-top: var(--sp-6);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  .svc { display: flex; flex-direction: column; }
+  .svc__h { font-size: var(--step-1); }
+  .svc__p { margin-top: var(--sp-3); font-size: var(--step-0); }
+  /* Pinned to the bottom and sitting on a rule, so a row of cards with
+     different copy lengths still has its prices on one line. */
+  .svc__from {
+    margin-top: auto;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .svc__from span {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-right: .45rem;
+  }
+  .svc__link { margin-top: auto; padding-top: var(--sp-4); border-top: 1px solid var(--rule); }
+
+  /* price rows */
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .prow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--rule);
+  }
+  .prow__n { font-weight: 600; }
+  .prow__note { font-size: var(--step--2); color: var(--fg-faint); margin-top: .2rem; }
+  .prow__p {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .prow__p--quote {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(var(--sp-4), 3vw, var(--sp-6));
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--rule);
+  }
+  .step:last-child { border-bottom: 1px solid var(--rule); }
+  .step__n {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+    min-width: 2.4ch;
+  }
+  .step h3 { font-size: var(--step-1); }
+  .step p { margin-top: .4rem; font-size: var(--step-0); max-width: 62ch; }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); color: #f5f1ea; }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: #a9a197; }
+  .ghost-on-ink { color: #f0ece4; border-color: #3a332b; }
+  .ghost-on-ink:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+</style>

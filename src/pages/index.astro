@@ -1,0 +1,375 @@
+---
+import Base from '../layouts/Base.astro';
+import { wa } from '../data/site.js';
+---
+
+<Base
+  title="Ghostwriting & Publishing"
+  description="A Lagos ghostwriting and publishing house. We write your book, design it, and get it published. Cookbooks, guides, business books and memoirs from ₦8,000."
+>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="shell hero__in">
+      <p class="eyebrow reveal">Lagos · Working Worldwide</p>
+
+      <h1 class="hero__h reveal">
+        You Have the Story.<br />
+        <em>We Have the Craft.</em>
+      </h1>
+
+      <p class="lede hero__lede reveal">
+        A ghostwriting and publishing house that writes the book, designs it, and
+        gets it onto Amazon. Your name on the cover. Ours nowhere.
+      </p>
+
+      <div class="cluster hero__cta reveal">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I want to discuss a book project')} target="_blank" rel="noopener noreferrer">Start A Project</a>
+        <a class="btn btn--lg btn--ghost" href="/pricing">See Pricing</a>
+      </div>
+
+      <dl class="hero__stats reveal">
+        <div><dt>From</dt><dd>₦8,000</dd></div>
+        <div><dt>Revisions</dt><dd>Included</dd></div>
+        <div><dt>Your Byline</dt><dd>Always</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__edge" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== TWO ARMS ===================== -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Do</p>
+        <h2>Two Ways to Get Your Book Out</h2>
+        <p class="lede">
+          Hand it to us, or do it yourself with the tools we built for our own titles.
+          Most people start with one and end up using both.
+        </p>
+      </div>
+
+      <div class="arms">
+        <article class="arm card card--capped reveal">
+          <p class="label">Done For You</p>
+          <h3>We Write It, Design It, Publish It</h3>
+          <p class="muted">
+            Cookbooks, travel guides, business books, children's books and memoirs.
+            You talk, we write. You approve, we publish. The book is yours
+            completely and we keep no credit on it.
+          </p>
+          <ul class="ticks">
+            <li>Ghostwriting in Your Own Voice</li>
+            <li>Editing and Rewriting</li>
+            <li>Cover Design and Print-Ready Files</li>
+            <li>KDP Formatting, Keywords and Upload</li>
+            <li>Translated Editions</li>
+          </ul>
+          <a class="link" href="/services">See Every Service &rarr;</a>
+        </article>
+
+        <article class="arm card card--capped reveal">
+          <p class="label">Do It Yourself</p>
+          <h3>PubMate, Our Research Desk</h3>
+          <p class="muted">
+            Know what sells before you write a word. The tool we built to pick our
+            own titles: real sales estimates, an opportunity score, and the seven
+            backend keywords Amazon actually wants.
+          </p>
+          <ul class="ticks">
+            <li>BSR to Monthly Sales and Royalty</li>
+            <li>Opportunity Score and Saturation Read</li>
+            <li>Non-Repeating Keywords, Copy Ready</li>
+            <li>Works Across Marketplaces</li>
+            <li>Free Tier, No Card Needed</li>
+          </ul>
+          <a class="link" href="/pubmate">Explore PubMate &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THE EDGE ===================== -->
+  <section class="section section--ink edge">
+    <div class="shell-read">
+      <div class="ornament ornament--center ornament--short reveal"><span>&#9670;</span></div>
+      <p class="eyebrow edge__eyebrow reveal">Why Us</p>
+      <h2 class="edge__h reveal">
+        We are not an agency that bought software.<br />
+        <em>We are publishers who built it.</em>
+      </h2>
+      <p class="edge__p reveal">
+        Every technique we sell, we use. The cartography, the spine calculations,
+        the keyword research, the page-by-page checks before a file goes out. They
+        come from publishing our own catalogue, not from a course. When we tell you
+        a cover needs rebuilding or a title will not sell, it is because we have
+        watched it happen to our own books.
+      </p>
+      <div class="cluster edge__cta reveal">
+        <a class="btn btn--lg" href="/portfolio">See The Work</a>
+        <a class="btn btn--lg btn--ghost edge__ghost" href="/about">How We Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TIERS ===================== -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Two Tiers</p>
+        <h2>Choose How Far We Take It</h2>
+        <p class="lede" style="margin-inline:auto">
+          The same book, written the same way. The difference is how much design
+          goes on top.
+        </p>
+      </div>
+
+      <div class="grid grid-2 tiers">
+        <article class="card reveal">
+          <p class="label">Standard</p>
+          <h3>The Book, Done Properly</h3>
+          <p class="muted">
+            Your complete manuscript with its maps and images, cleanly typeset and
+            ready to print. Not a stripped-back version. A real book.
+          </p>
+          <p class="tier__from"><span>From</span> ₦8,000</p>
+        </article>
+
+        <article class="card card--capped reveal">
+          <span class="badge tier__badge">Signature</span>
+          <p class="label">Premium</p>
+          <h3>The Book, Designed</h3>
+          <p class="muted">
+            Full-colour interior with bleed, custom cartography, licensed
+            photography with credits, a clickable index, and a cover wrap built to
+            your exact spine. The tier that holds up beside a traditionally
+            published title.
+          </p>
+          <p class="tier__from"><span>From</span> ₦16,000</p>
+        </article>
+      </div>
+
+      <p class="tiers__note reveal">
+        Ordering five titles or more? Discounts start at 5% and go to 20%.
+        <a class="link" href="/pricing">See the full price list &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== ACADEMIC ===================== -->
+  <section class="section">
+    <div class="shell">
+      <div class="acad reveal">
+        <div>
+          <p class="eyebrow">Also From Us</p>
+          <h2 class="acad__h">Academic Writing &amp; Project Development</h2>
+          <p class="muted acad__p">
+            Thesis write-ups, proposals, data collection and analysis, defence
+            slides, and SIWES or SWEP reports. Need the system built as well as
+            written up? The code is delivered by Redye Studio, our development
+            partner, so the write-up and the working project come from one place.
+          </p>
+          <a class="btn btn--ghost" href="/academic">See What's Covered</a>
+        </div>
+        <ul class="acad__list">
+          <li>Full Project Write-Up</li>
+          <li>Chapter by Chapter</li>
+          <li>Proposal Writing</li>
+          <li>Data Collection &amp; Analysis</li>
+          <li>Editing an Existing Draft</li>
+          <li>Defence Slides</li>
+          <li>SIWES / SWEP Reports</li>
+          <li>Implementation by Redye Studio</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section cta">
+    <div class="shell-tight cta__in">
+      <div class="ornament ornament--center ornament--short reveal"><span>&#9670;</span></div>
+      <h2 class="reveal">Tell Us What You Want to Write</h2>
+      <p class="lede reveal" style="margin-inline:auto">
+        Send a message and describe the idea in your own words. You will get an
+        honest read on whether it will sell, and a price, before you commit to
+        anything.
+      </p>
+      <div class="cluster cta__btns reveal">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I have a book idea I want to discuss')} target="_blank" rel="noopener noreferrer">Chat On WhatsApp</a>
+        <a class="btn btn--lg btn--ghost" href="/contact">Send A Message</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    /* Bottom padding is light on purpose: the next section brings its own
+       top padding, and the two stacking left a dead band under the stats. */
+    padding-block: clamp(var(--sp-7), 8vw, var(--sp-9)) clamp(var(--sp-5), 3vw, var(--sp-6));
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -30% -10% auto 40%;
+    height: 90%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--gold) 16%, transparent), transparent 72%);
+    pointer-events: none;
+  }
+  .hero__in { position: relative; }
+
+  .hero__h {
+    margin-top: var(--sp-4);
+    font-size: var(--step-6);
+    max-width: 16ch;
+  }
+  @media (max-width: 520px) { .hero__h { max-width: none; } }
+  .hero__h em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero__lede { margin-top: var(--sp-5); font-size: var(--step-1); }
+  .hero__cta { margin-top: var(--sp-6); }
+
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-6) clamp(var(--sp-6), 6vw, var(--sp-8));
+    margin-top: clamp(var(--sp-6), 5vw, var(--sp-7));
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--rule);
+    max-width: 640px;
+  }
+  .hero__stats dt {
+    font-size: var(--step--2);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .hero__stats dd {
+    margin: .35rem 0 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  /* ---------- arms ---------- */
+  .arms {
+    display: grid;
+    gap: clamp(var(--sp-4), 2.5vw, var(--sp-6));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .arm > * + * { margin-top: var(--sp-4); }
+  .arm h3 { max-width: 18ch; }
+
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .ticks li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .ticks li::before {
+    content: '\25C6';
+    position: absolute;
+    left: 0;
+    top: .05em;
+    color: var(--accent);
+    font-size: .62em;
+  }
+
+  /* ---------- edge ---------- */
+  .edge { text-align: center; }
+  .edge__eyebrow { margin-top: var(--sp-5); }
+  .edge__h {
+    margin-top: var(--sp-4);
+    font-size: var(--step-4);
+    color: #f5f1ea;
+  }
+  .edge__h em { font-style: italic; color: var(--gold-lift); font-weight: 500; }
+  .edge__p {
+    margin: var(--sp-5) auto 0;
+    max-width: 62ch;
+    color: #a9a197;
+    font-size: var(--step-0);
+    line-height: 1.8;
+  }
+  .edge__cta { margin-top: var(--sp-6); justify-content: center; }
+  .edge__ghost { color: #f0ece4; border-color: #3a332b; }
+  .edge__ghost:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+
+  /* ---------- tiers ---------- */
+  .tiers > * { display: flex; flex-direction: column; }
+  .tiers h3 { margin-block: var(--sp-2) var(--sp-4); }
+  .tier__badge { position: absolute; top: 0; right: 0; transform: translateY(-50%); margin-right: var(--sp-5); }
+  .tier__from {
+    margin-top: auto;
+    padding-top: var(--sp-5);
+    font-family: var(--font-serif);
+    font-size: var(--step-3);
+    font-weight: 700;
+  }
+  .tier__from span {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: .2rem;
+  }
+  .tiers__note {
+    margin-top: var(--sp-6);
+    text-align: center;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  /* ---------- academic ---------- */
+  .acad {
+    display: grid;
+    gap: clamp(var(--sp-6), 5vw, var(--sp-8));
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: clamp(var(--sp-5), 4vw, var(--sp-7));
+    background: var(--surface);
+  }
+  .acad__h { margin-top: var(--sp-3); font-size: var(--step-3); }
+  .acad__p { margin-block: var(--sp-4) var(--sp-5); }
+
+  .acad__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: .1rem 1.4rem;
+  }
+  .acad__list li {
+    padding-block: .62rem;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 860px) {
+    .acad { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- cta ---------- */
+  .cta__in { text-align: center; }
+  .cta__in h2 { margin-top: var(--sp-5); font-size: var(--step-4); }
+  .cta__in .lede { margin-top: var(--sp-4); }
+  .cta__btns { margin-top: var(--sp-6); justify-content: center; }
+</style>

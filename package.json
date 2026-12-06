@@ -1,14 +1,17 @@
 {
   "name": "mdwriters",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "echo 'No local dev'",
-    "start": "echo 'Deployed on Vercel'"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "node-fetch": "^2.7.0"
+    "@astrojs/vercel": "^8.0.7",
+    "astro": "^5.2.5",
+    "googleapis": "^144.0.0"
   }
 }

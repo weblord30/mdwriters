@@ -1,0 +1,309 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { isAuthed } from '../../lib/auth.js';
+import { longDate } from '../../lib/mail.js';
+import { site } from '../../data/site.js';
+
+export const prerender = false;
+
+if (!isAuthed(Astro.cookies)) return Astro.redirect('/admin', 303);
+
+const today = longDate();
+
+// Sensible starting copy. All of it is editable before anything goes out,
+// but a blank form at 1am is how a flat email gets sent.
+const defaults = {
+  revision: 'Two rounds are included and the clock has not started. Read it at your own pace, gather everything in one note, and send it whenever you are ready. Small corrections come back within 48 hours.',
+  access: 'Signed in as someone else? Switch accounts, or tell me and I will reshare.',
+  signoff: 'Thank you for trusting me with this one. It was a pleasure to write.',
+};
+---
+
+<Admin title="Deliver Work" authed={true}>
+
+  <div class="deliver">
+
+    <!-- ========== FORM ========== -->
+    <form id="deliverForm" class="col">
+
+      <div class="panel">
+        <div class="phead">
+          <h2>The Client</h2>
+          <span>Who it goes to</span>
+        </div>
+        <div class="fgrid fgrid--2">
+          <div class="f">
+            <label for="client_name">Greeting</label>
+            <input id="client_name" name="client_name" type="text" required placeholder="Dear Mrs. Adeyemi" />
+            <p class="hint">Written in full, exactly as it should read.</p>
+          </div>
+          <div class="f">
+            <label for="client_email">Client Email</label>
+            <input id="client_email" name="client_email" type="email" required placeholder="name@example.com" />
+            <p class="hint">The file is shared with this address alone.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <h2>The Work</h2>
+          <span>What was made</span>
+        </div>
+        <div class="fgrid">
+          <div class="f">
+            <label for="project_title">Project Title</label>
+            <input id="project_title" name="project_title" type="text" required placeholder="The Lagos Kitchen: 100 Recipes From a Yoruba Childhood" />
+          </div>
+          <div class="fgrid fgrid--2">
+            <div class="f">
+              <label for="format">Format</label>
+              <input id="format" name="format" type="text" placeholder="6 x 9 in, full colour, print and Kindle" />
+            </div>
+            <div class="f">
+              <label for="extent">Extent</label>
+              <input id="extent" name="extent" type="text" placeholder="148 pages, 41,200 words" />
+            </div>
+          </div>
+          <div class="fgrid fgrid--2">
+            <div class="f">
+              <label for="tier">Tier</label>
+              <select id="tier" name="tier">
+                <option value="PREMIUM">Premium</option>
+                <option value="STANDARD">Standard</option>
+                <option value="ACADEMIC">Academic</option>
+                <option value="">None</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="delivery_date">Delivery Date</label>
+              <input id="delivery_date" name="delivery_date" type="text" value={today} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <h2>The File</h2>
+          <span>Google Drive</span>
+        </div>
+        <div class="fgrid">
+          <div class="f">
+            <label for="drive_link">Drive Link Or File Id</label>
+            <input id="drive_link" name="drive_link" type="text" required placeholder="https://drive.google.com/file/d/..." />
+            <p class="hint">
+              Upload to Drive as normal, then paste the link. On send, the client's
+              address is granted view access and Google's own notification is
+              suppressed, so your email arrives first.
+            </p>
+          </div>
+          <div class="f">
+            <label for="download_url">Link In The Email <span class="opt">Optional</span></label>
+            <input id="download_url" name="download_url" type="text" placeholder="Leave blank to use the Drive link" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <h2>What's Inside</h2>
+          <span>One per line</span>
+        </div>
+        <div class="f">
+          <label for="deliverables">Deliverables</label>
+          <textarea id="deliverables" name="deliverables" class="tall" placeholder={`Print Interior | PDF, 6 x 9 in with bleed, 148pp | 18.4 MB\nKindle Edition | EPUB, reflowable, linked contents | 4.1 MB\nCover Wrap | PDF, spine 0.333 in | 22.7 MB`}></textarea>
+          <p class="hint">Name | description | size. The last two are optional. Leave the whole box blank and the Drive file is listed on its own.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <h2>The Words</h2>
+          <span>Your voice, not a template</span>
+        </div>
+        <div class="fgrid">
+          <div class="f">
+            <label for="opening_line">Opening</label>
+            <textarea id="opening_line" name="opening_line" class="tall" placeholder="It is finished. Every recipe tested on the page, every chapter in your voice..."></textarea>
+            <p class="hint">Two or three sentences, specific to this book. This is the part they actually read.</p>
+          </div>
+          <div class="f">
+            <label for="revision_terms">Revisions</label>
+            <textarea id="revision_terms" name="revision_terms">{defaults.revision}</textarea>
+          </div>
+          <div class="f">
+            <label for="signoff_line">Sign-Off</label>
+            <textarea id="signoff_line" name="signoff_line">{defaults.signoff}</textarea>
+          </div>
+          <div class="f">
+            <label for="access_note">Access Note</label>
+            <textarea id="access_note" name="access_note">{defaults.access}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead">
+          <h2>Send</h2>
+          <span>From {site.email}</span>
+        </div>
+        <div class="fgrid">
+          <div class="f">
+            <label for="subject">Subject <span class="opt">Optional</span></label>
+            <input id="subject" name="subject" type="text" placeholder="Your manuscript is ready: [title]" />
+          </div>
+          <label class="check">
+            <input type="checkbox" name="bcc_self" checked />
+            Keep a copy in my own inbox
+          </label>
+
+          <div class="row">
+            <button class="btn btn--ghost" type="button" id="btnPreview">Refresh Preview</button>
+            <button class="btn" type="button" id="btnSend">Share And Send</button>
+          </div>
+
+          <div id="confirm" class="confirm" hidden>
+            <p class="confirm__p">
+              This will share the Drive file with <strong id="confEmail"></strong>
+              and send the email immediately.
+            </p>
+            <div class="row">
+              <button class="btn" type="button" id="btnReally">Yes, Send It</button>
+              <button class="btn btn--ghost" type="button" id="btnCancel">Cancel</button>
+            </div>
+          </div>
+
+          <div id="result"></div>
+        </div>
+      </div>
+    </form>
+
+    <!-- ========== PREVIEW ========== -->
+    <aside class="col preview">
+      <div class="panel preview__panel">
+        <div class="phead">
+          <h2>Preview</h2>
+          <span id="previewState">Live</span>
+        </div>
+        <iframe id="previewFrame" title="Email preview" sandbox=""></iframe>
+      </div>
+    </aside>
+
+  </div>
+</Admin>
+
+<style>
+  .deliver {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1080px) { .deliver { grid-template-columns: 1fr; } }
+
+  .col { min-width: 0; }
+  .opt { font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--faint); }
+
+  .preview { position: sticky; top: 72px; }
+  @media (max-width: 1080px) { .preview { position: static; } }
+
+  .preview__panel { padding-bottom: 1rem; }
+  #previewFrame {
+    width: 100%;
+    height: min(78vh, 980px);
+    border: 1px solid var(--line);
+    background: #f4f1ec;
+  }
+  @media (max-width: 1080px) { #previewFrame { height: 70vh; } }
+
+  .confirm {
+    border: 1px solid var(--line-lift);
+    border-left: 3px solid var(--gold);
+    padding: .9rem 1rem;
+    display: grid;
+    gap: .8rem;
+  }
+  .confirm__p { margin: 0; font-size: 13.5px; color: var(--mut); }
+  .confirm__p strong { color: var(--fg); }
+</style>
+
+<script>
+  const form = document.getElementById('deliverForm');
+  const frame = document.getElementById('previewFrame');
+  const state = document.getElementById('previewState');
+  const result = document.getElementById('result');
+  const confirmBox = document.getElementById('confirm');
+  const confEmail = document.getElementById('confEmail');
+  const btnSend = document.getElementById('btnSend');
+  const btnReally = document.getElementById('btnReally');
+
+  let timer = null;
+
+  async function renderPreview() {
+    state.textContent = 'Rendering…';
+    try {
+      const res = await fetch('/api/admin/preview', { method: 'POST', body: new FormData(form) });
+      if (!res.ok) throw new Error(await res.text());
+      // srcdoc rather than a blob URL: the iframe is fully sandboxed, which
+      // gives it an opaque origin, and an opaque origin cannot resolve a blob
+      // URL minted by this page.
+      frame.srcdoc = await res.text();
+      state.textContent = 'Live';
+    } catch (err) {
+      state.textContent = 'Preview failed';
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(renderPreview, 450);
+  }
+
+  form.addEventListener('input', schedule);
+  form.addEventListener('change', schedule);
+  document.getElementById('btnPreview').addEventListener('click', renderPreview);
+
+  function note(kind, html) {
+    result.innerHTML = `<p class="msg msg--${kind}">${html}</p>`;
+  }
+
+  btnSend.addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    confEmail.textContent = form.client_email.value.trim();
+    confirmBox.hidden = false;
+    result.innerHTML = '';
+    confirmBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
+  document.getElementById('btnCancel').addEventListener('click', () => {
+    confirmBox.hidden = true;
+  });
+
+  btnReally.addEventListener('click', async () => {
+    btnReally.disabled = true;
+    btnReally.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/admin/send', { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        confirmBox.hidden = true;
+        note('good', `<strong>Sent.</strong><ul>${data.steps.map((s) => `<li>${s}</li>`).join('')}</ul>`);
+      } else {
+        const steps = data.steps?.length
+          ? `<ul>${data.steps.map((s) => `<li>${s}</li>`).join('')}</ul>`
+          : '';
+        note('bad', `<strong>Did not go out.</strong> ${data.error || 'Unknown error'}${steps}`);
+      }
+    } catch (err) {
+      note('bad', `<strong>Network problem.</strong> ${err.message}`);
+    } finally {
+      btnReally.disabled = false;
+      btnReally.textContent = 'Yes, Send It';
+    }
+  });
+
+  renderPreview();
+</script>

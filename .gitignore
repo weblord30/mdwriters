@@ -1,0 +1,24 @@
+# build
+dist/
+.astro/
+node_modules/
+
+# env + secrets
+.env
+.env.*
+!.env.example
+*.pem
+google-credentials*.json
+token*.json
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# previews
+emails/_preview/
+_shots/
+
+# vercel local
+.vercel/

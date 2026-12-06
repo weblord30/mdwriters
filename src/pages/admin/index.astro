@@ -1,0 +1,44 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { isAuthed } from '../../lib/auth.js';
+
+export const prerender = false;
+
+// Already signed in? There is nothing to do on this page.
+if (isAuthed(Astro.cookies)) return Astro.redirect('/admin/deliver', 303);
+
+const err = Astro.url.searchParams.get('e');
+const message =
+  err === 'config'
+    ? 'The admin password is not configured on this deployment yet.'
+    : err
+      ? 'That password is not right.'
+      : null;
+---
+
+<Admin title="Sign In">
+  <div class="login">
+    <div class="panel">
+      <h1 class="login__h">Sign in</h1>
+      <p class="login__p">This is the delivery desk. Nothing here is public.</p>
+
+      {message && <p class="msg msg--bad login__msg">{message}</p>}
+
+      <form method="POST" action="/api/admin/login" class="login__form">
+        <div class="f">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autofocus autocomplete="current-password" placeholder="••••••••••••" />
+        </div>
+        <button class="btn" type="submit">Sign In</button>
+      </form>
+    </div>
+  </div>
+</Admin>
+
+<style>
+  .login { max-width: 400px; margin: clamp(2rem, 10vh, 6rem) auto 0; }
+  .login__h { font-size: 1.5rem; }
+  .login__p { margin: .6rem 0 0; color: var(--mut); font-size: 13.5px; }
+  .login__msg { margin-top: 1.2rem; }
+  .login__form { display: grid; gap: 1.1rem; margin-top: 1.6rem; }
+</style>

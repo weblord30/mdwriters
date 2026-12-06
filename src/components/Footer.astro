@@ -1,0 +1,137 @@
+---
+import { site, nav, wa } from '../data/site.js';
+import Wordmark from './Wordmark.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="shell">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <Wordmark height={30} mono />
+        <p class="ftr__blurb">
+          A Lagos ghostwriting and publishing house. We write the book, design it,
+          and get it onto the shelf. Then we hand you the tools we built for our own.
+        </p>
+        <p class="ftr__strap">{site.strapline}</p>
+      </div>
+
+      <div class="ftr__cols">
+        <div>
+          <p class="ftr__h">Explore</p>
+          <ul>
+            <li><a href="/">Home</a></li>
+            {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="ftr__h">Talk To Us</p>
+          <ul>
+            <li><a href={wa('Hi MD Writers, I want to discuss a project')} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href={`mailto:${site.email}`}>Email</a></li>
+            <li><a href="/contact">Contact Form</a></li>
+          </ul>
+          <p class="ftr__loc">{site.location}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ftr__rule"><span class="ftr__dia">&#9670;</span></div>
+
+    <div class="ftr__btm">
+      <span>&copy; {year} {site.name}. All rights reserved.</span>
+      <span class="ftr__partner">Project builds with <a href="/academic" class="link">Redye Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    background: var(--ink);
+    color: #cfc8bd;
+    padding-block: clamp(var(--sp-7), 7vw, var(--sp-9)) var(--sp-6);
+    margin-bottom: 0;
+  }
+
+  .ftr__top {
+    display: grid;
+    gap: clamp(var(--sp-6), 5vw, var(--sp-8));
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .ftr__brand { color: #f0ece4; }
+  .ftr__blurb {
+    margin-top: var(--sp-4);
+    max-width: 44ch;
+    color: #9a9086;
+    font-size: var(--step--1);
+    line-height: 1.75;
+  }
+  .ftr__strap {
+    margin-top: var(--sp-4);
+    font-size: var(--step--2);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .ftr__cols {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .ftr__h {
+    font-size: var(--step--2);
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #f0ece4;
+    margin-bottom: var(--sp-4);
+  }
+
+  .ftr__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .ftr__cols a {
+    font-size: var(--step--1);
+    color: #9a9086;
+    transition: color var(--dur) var(--ease);
+  }
+  .ftr__cols a:hover { color: var(--gold-lift); }
+
+  .ftr__loc {
+    margin-top: var(--sp-5);
+    font-size: var(--step--2);
+    color: #6f6659;
+  }
+
+  .ftr__rule {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-block: clamp(var(--sp-6), 5vw, var(--sp-7)) var(--sp-5);
+  }
+  .ftr__rule::before, .ftr__rule::after {
+    content: '';
+    height: 1px;
+    background: #2e2821;
+    flex: 1;
+  }
+  .ftr__dia { color: var(--gold); font-size: .7rem; line-height: 1; }
+
+  .ftr__btm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+    justify-content: space-between;
+    font-size: var(--step--2);
+    color: #6f6659;
+  }
+
+  @media (max-width: 860px) {
+    .ftr__top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    /* clear the bottom nav */
+    .ftr { padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + var(--sp-5)); }
+  }
+</style>

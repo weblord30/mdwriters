@@ -1,0 +1,223 @@
+---
+/**
+ * Deliberately not the public Base layout. The admin has no marketing header,
+ * no bottom nav and no scroll reveals: it is a tool, and it should feel like
+ * one the moment it loads.
+ */
+const { title = 'Admin', authed = false } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title} | MD Writers</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#14110d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+  />
+</head>
+
+<body>
+  <header class="abar">
+    <a class="abar__mark" href="/admin/deliver">
+      <span class="abar__nib" aria-hidden="true">&#9670;</span>
+      <span>MD Writers</span>
+      <span class="abar__tag">Admin</span>
+    </a>
+    {authed && (
+      <form method="POST" action="/api/admin/logout">
+        <button class="abar__out" type="submit">Sign Out</button>
+      </form>
+    )}
+  </header>
+
+  <main class="awrap">
+    <slot />
+  </main>
+
+<style is:global>
+  :root {
+    --ink: #0f0d0a;
+    --panel: #17140f;
+    --panel-2: #1e1a14;
+    --line: #2e2820;
+    --line-lift: #403829;
+    --fg: #f2eee6;
+    --mut: #a49a8c;
+    --faint: #776d60;
+    --gold: #c89a1f;
+    --gold-lift: #e0b63c;
+    --bad: #e06a52;
+    --good: #6fbf7e;
+    --r: 2px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--fg);
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
+
+  a { color: var(--gold); }
+
+  /* top bar */
+  .abar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem clamp(1rem, 3vw, 2rem);
+    padding-top: calc(.85rem + env(safe-area-inset-top));
+    background: rgba(15, 13, 10, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .abar__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .abar__nib { color: var(--gold); font-size: .7rem; }
+  .abar__tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--line-lift);
+    padding: .2rem .5rem;
+  }
+  .abar__out {
+    background: none;
+    border: 1px solid var(--line-lift);
+    color: var(--mut);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .5rem .9rem;
+    min-height: 36px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .abar__out:hover { color: var(--gold); border-color: var(--gold); }
+
+  .awrap {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+  }
+
+  /* form furniture */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: clamp(1.1rem, 2.4vw, 1.75rem);
+  }
+  .panel + .panel { margin-top: 1rem; }
+
+  .phead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .phead h2 { font-size: 1.05rem; }
+  .phead span { font-size: 12px; color: var(--faint); }
+
+  .fgrid { display: grid; gap: 1rem; }
+  .fgrid--2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .fgrid--2 { grid-template-columns: 1fr; } }
+
+  .f { display: grid; gap: .4rem; }
+  .f > label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .f .hint { font-size: 12px; color: var(--faint); }
+
+  input[type=text], input[type=email], input[type=password], input[type=url], select, textarea {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line-lift);
+    border-radius: var(--r);
+    color: var(--fg);
+    font: inherit;
+    padding: .7rem .8rem;
+    min-height: 44px;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  textarea { min-height: 110px; line-height: 1.6; resize: vertical; }
+  textarea.tall { min-height: 160px; }
+  input::placeholder, textarea::placeholder { color: #5d5447; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200, 154, 31, .18);
+  }
+
+  .check { display: flex; align-items: center; gap: .6rem; font-size: 13.5px; color: var(--mut); }
+  .check input { width: 18px; height: 18px; min-height: 0; accent-color: var(--gold); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    background: var(--gold);
+    color: #14110d;
+    border: 1px solid var(--gold);
+    border-radius: var(--r);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .85rem 1.6rem;
+    min-height: 48px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .18s, border-color .18s, color .18s, opacity .18s;
+  }
+  .btn:hover { background: var(--gold-lift); border-color: var(--gold-lift); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .btn--ghost { background: none; color: var(--mut); border-color: var(--line-lift); }
+  .btn--ghost:hover { background: none; color: var(--gold); border-color: var(--gold); }
+
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+  .msg { font-size: 13.5px; padding: .75rem .9rem; border: 1px solid var(--line-lift); border-left-width: 3px; }
+  .msg--bad { border-left-color: var(--bad); color: #f0c3b8; }
+  .msg--good { border-left-color: var(--good); color: #c6e6cd; }
+  .msg ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+</style>
+</body>
+</html>

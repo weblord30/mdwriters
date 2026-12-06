@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { wa } from '../data/site.js';
+
+const features = [
+  { icon: 'chart', name: 'Real Sales Estimates', copy: 'Best Seller Rank converted into a monthly sales and royalty range, with the confidence shown. An honest range, never a single invented number.' },
+  { icon: 'target', name: 'Opportunity Score', copy: 'Demand, competition and freshness combined into a 0 to 100 score with a plain verdict: Strong, Worth A Look, Tough, or Avoid. The breakdown is shown so the number is defensible.' },
+  { icon: 'key', name: 'Seven Keywords That Do Not Repeat', copy: 'Amazon gives you seven backend boxes and wastes every word that already appears in your title. PubMate excludes them automatically and gives you all seven, copy ready.' },
+  { icon: 'gauge', name: 'Saturation, In Words', copy: 'Crowded or open, said plainly, so you know whether you can compete before you spend a month writing.' },
+  { icon: 'globe', name: 'Every Marketplace', copy: 'Research across Amazon marketplaces, not just .com. Useful when your main marketplace and your audience are in different places.' },
+  { icon: 'bulb', name: 'Idea Generation', copy: 'Niches and title angles pulled from what is actually selling, scored the same way, so you start from evidence instead of a hunch.' },
+];
+
+const tiers = [
+  { name: 'Free', price: 'Free', note: 'A real taste, not a demo', items: ['10 scores a month', '1 account', '1 marketplace', '15 ideas', '5 AI runs a month'] },
+  { name: 'Plus', price: 'Paid', note: 'For a working publisher', items: ['150 scores a month', '3 accounts', '5 marketplaces', 'Unlimited ideas', '50 AI runs a month'], featured: true },
+  { name: 'Pro', price: 'Paid', note: 'No ceilings', items: ['Unlimited scores', 'Unlimited accounts', 'Every marketplace', 'Unlimited ideas', '150 AI runs a month'] },
+];
+---
+
+<Base
+  title="PubMate"
+  description="PubMate is the KDP research desk we built for our own books. Sales estimates, opportunity scores and the seven backend keywords Amazon actually wants. Free tier, no card needed."
+>
+
+  <PageHero
+    eyebrow="Do It Yourself"
+    title="Know What Sells <em>Before</em> You Write It"
+    lede="PubMate is the research desk we built to choose our own titles. We did not buy it, licence it or rebrand it. We needed it, so we made it, and now you can use it too."
+  />
+
+  <!-- ============ THE PROBLEM ============ -->
+  <section class="section">
+    <div class="shell-read">
+      <div class="prob reveal">
+        <p class="eyebrow">The Problem</p>
+        <h2 class="prob__h">Most Self-Published Books Fail Before a Word Is Written</h2>
+        <p class="muted prob__p">
+          Not because the writing is bad. Because the niche was already crowded,
+          the keywords repeated the title and wasted all seven boxes, or the
+          category looked busy when it was actually dead. By the time the
+          dashboard tells you, the book is already written.
+        </p>
+        <p class="muted prob__p">
+          PubMate moves that check to the start, where it is still cheap to
+          change your mind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">What It Does</p>
+        <h2>Research That Answers the Real Question</h2>
+        <p class="lede">
+          Not "how many books are there", but "can I compete, and what will I
+          earn if I do".
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {features.map((f) => (
+          <article class="card reveal">
+            <div class="card__icon"><Icon name={f.icon} /></div>
+            <h3 class="f__h">{f.name}</h3>
+            <p class="muted f__p">{f.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="section section--ink">
+    <div class="shell-tight proof">
+      <div class="ornament ornament--center ornament--short reveal"><span>&#9670;</span></div>
+      <p class="eyebrow reveal" style="margin-top:var(--sp-5)">Checked Against Publisher Rocket</p>
+      <h2 class="proof__h reveal">
+        A Rocket Owner Confirmed Our Numbers Were Accurate
+      </h2>
+      <p class="proof__p reveal">
+        We put PubMate in front of someone who already pays for Publisher Rocket,
+        the tool everyone in this market compares against. The sales figures held
+        up. What he told us he still did by hand, even with Rocket open, was find
+        seven backend keywords that did not repeat his title words.
+      </p>
+      <p class="proof__p reveal">
+        That is now one tap in PubMate.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TIERS ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">Plans</p>
+        <h2>Start Free, and Stay Free if That Fits</h2>
+        <p class="lede" style="margin-inline:auto">
+          The free tier is a real taste of the product, not a locked demo.
+          Prices are shown in dollars and charged in naira.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {tiers.map((t) => (
+          <article class:list={['card pt reveal', { 'card--capped': t.featured }]}>
+            {t.featured && <span class="badge pt__badge">Most Popular</span>}
+            <p class="label">{t.name}</p>
+            <p class="pt__price">{t.price}</p>
+            <p class="faint pt__note">{t.note}</p>
+            <ul class="ticks">
+              {t.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <p class="note reveal" style="text-align:center">
+        Current plan prices and sign-up live inside PubMate itself.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ BRIDGE ============ -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="bridge reveal">
+        <div>
+          <p class="eyebrow">Or Skip The Research</p>
+          <h2 class="bridge__h">Let Us Pick the Title and Write It</h2>
+          <p class="muted bridge__p">
+            PubMate is what we use before we write anything. If you would rather
+            not learn the research at all, hand the whole thing over. We will run
+            it, choose the angle, and deliver the finished book.
+          </p>
+          <div class="cluster">
+            <a class="btn" href="/services">See The Services</a>
+            <a class="btn btn--ghost" href="/pricing">See Pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section">
+    <div class="shell-tight ctaband ctaband--light">
+      <h2 class="reveal">Try It on a Title You Are Considering</h2>
+      <p class="reveal">
+        Ten scores a month free, no card. If the verdict says Avoid, it has
+        already paid for itself.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I want to try PubMate')} target="_blank" rel="noopener noreferrer">Get Access</a>
+        <a class="btn btn--lg btn--ghost" href="/contact">Ask A Question</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .prob__h { font-size: var(--step-3); margin-block: var(--sp-3) var(--sp-4); max-width: 24ch; }
+  .prob__p { max-width: 64ch; }
+  .prob__p + .prob__p { margin-top: var(--sp-4); }
+
+  .f__h { font-size: var(--step-1); }
+  .f__p { margin-top: var(--sp-3); font-size: var(--step-0); }
+
+  .proof { text-align: center; }
+  .proof__h { margin-top: var(--sp-4); font-size: var(--step-3); color: #f5f1ea; max-width: 24ch; margin-inline: auto; }
+  .proof__p { margin: var(--sp-5) auto 0; max-width: 60ch; color: #a9a197; line-height: 1.8; }
+
+  .pt { position: relative; display: flex; flex-direction: column; }
+  .pt__badge { position: absolute; top: 0; right: var(--sp-5); transform: translateY(-50%); }
+  .pt__price {
+    font-family: var(--font-serif);
+    font-size: var(--step-3);
+    font-weight: 700;
+    margin-top: var(--sp-2);
+  }
+  .pt__note { font-size: var(--step--2); margin-bottom: var(--sp-4); }
+
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; font-size: var(--step--1); color: var(--fg-muted); }
+  .ticks li::before {
+    content: ''; position: absolute; left: .15rem; top: .62em;
+    width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg);
+  }
+
+  .bridge {
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: clamp(var(--sp-5), 4vw, var(--sp-7));
+  }
+  .bridge__h { font-size: var(--step-2); margin-block: var(--sp-3) var(--sp-4); }
+  .bridge__p { max-width: 62ch; margin-bottom: var(--sp-5); }
+
+  .note { margin-top: var(--sp-6); font-size: var(--step--1); color: var(--fg-muted); }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: var(--fg-muted); }
+</style>

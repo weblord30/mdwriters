@@ -1,0 +1,60 @@
+---
+/* Vector wordmark. Replaces the 256px Linktree JPEG the old site hotlinked.
+   The nib echoes the original mark, where a pen nib formed the D. */
+const { height = 28, stacked = false, mono = false } = Astro.props;
+---
+
+<span class:list={['wm', { 'wm--stack': stacked, 'wm--mono': mono }]} style={`--wm-h:${height}px`}>
+  <svg class="wm__nib" viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+    <path d="M12 0.9 L22.4 11.6 C23.4 18.2 19.3 25.6 12 31.1 C4.7 25.6 0.6 18.2 1.6 11.6 Z"
+          fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M12 12.6 L12 31.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="12" cy="10.1" r="2.5" fill="currentColor"/>
+  </svg>
+  <span class="wm__txt">
+    <span class="wm__name">MD WRITERS</span>
+    {stacked && <span class="wm__sub">Ghostwriting &amp; Publishing</span>}
+  </span>
+</span>
+
+<style>
+  .wm {
+    display: inline-flex;
+    align-items: center;
+    gap: .52em;
+    font-size: var(--wm-h);
+    line-height: 1;
+    color: var(--fg);
+  }
+  .wm--mono { color: currentColor; }
+
+  .wm__nib {
+    height: 1.12em;
+    width: auto;
+    flex: none;
+    color: var(--accent);
+  }
+  .wm--mono .wm__nib { color: currentColor; }
+
+  .wm__txt { display: grid; gap: .34em; }
+
+  .wm__name {
+    font-family: var(--font-sans);
+    font-size: .74em;
+    font-weight: 700;
+    letter-spacing: .17em;
+    white-space: nowrap;
+  }
+
+  .wm__sub {
+    font-family: var(--font-sans);
+    font-size: .3em;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .wm--stack { align-items: center; }
+</style>

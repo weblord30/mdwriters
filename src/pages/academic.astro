@@ -1,0 +1,216 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { wa } from '../data/site.js';
+
+const writing = [
+  { name: 'Full Project Write-Up', copy: 'The whole thing, from chapter one to the references, written to your department\'s format and your supervisor\'s requirements.' },
+  { name: 'Chapter By Chapter', copy: 'Take it one chapter at a time, at the pace your supervisor returns corrections. Pay as you go.' },
+  { name: 'Proposal Writing', copy: 'The proposal that has to be approved before anything else can start. Problem statement, objectives, scope and methodology.' },
+  { name: 'Editing & Formatting', copy: 'You wrote it, we make it submittable. Structure, language, citations, and the formatting your department insists on.' },
+  { name: 'Defence Slides', copy: 'A deck that walks the panel through your work, plus the questions they are most likely to ask.' },
+  { name: 'SIWES / SWEP Reports', copy: 'Industrial training, media attachment and work experience reports, written to the logbook and the schedule you actually followed.' },
+];
+
+const technical = [
+  { name: 'Data Collection', copy: 'Questionnaires designed and distributed, or data gathered from the sources your methodology calls for.' },
+  { name: 'Data Analysis', copy: 'SPSS, Python or R. Tables, charts and an interpretation written so you can defend every number in the room.' },
+  { name: 'Web Applications', copy: 'Full working systems with authentication, databases and an admin side. Deployed and demonstrable.' },
+  { name: 'Mobile & PWA', copy: 'Installable apps that run on a phone, which is usually what makes a panel sit up.' },
+  { name: 'Machine Learning Projects', copy: 'Models trained on real data, with the evaluation and explainability your write-up needs.' },
+  { name: 'Documentation', copy: 'System documentation, user manuals and the technical appendices that go in the back.' },
+];
+---
+
+<Base
+  title="Academic Writing & Project Development"
+  description="Thesis write-ups, proposals, data analysis, defence slides and SIWES reports, plus working project implementation built by Redye Studio."
+>
+
+  <PageHero
+    eyebrow="Academic Writing & Project Development"
+    title="The Write-Up <em>and</em> the Working Project"
+    lede="Most places do one or the other. You write the code and nobody can explain it, or you get a beautiful document describing a system that does not exist. We do both, from one place."
+  />
+
+  <!-- ============ PARTNER ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="partner reveal">
+        <div class="partner__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/>
+          </svg>
+        </div>
+        <div>
+          <p class="label">Built With</p>
+          <h2 class="partner__h">Implementation by Redye Studio</h2>
+          <p class="muted partner__p">
+            The writing is ours. The code is built by Redye Studio, a development
+            studio we work with directly, so the system in your appendix is a
+            system that actually runs. You deal with one point of contact and the
+            two halves are written to match each other.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="section section--sink">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Writing</p>
+        <h2>Every Part of the Document</h2>
+        <p class="lede">
+          Take all of it or only the part that is holding you up.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {writing.map((s) => (
+          <article class="card reveal">
+            <h3 class="a__h">{s.name}</h3>
+            <p class="muted a__p">{s.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNICAL ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Data &amp; Implementation</p>
+        <h2>The Part That Has to Actually Work</h2>
+        <p class="lede">
+          Different departments need different things. Some want only the
+          document, some want a running system, some want the data handled and
+          nothing else.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {technical.map((s) => (
+          <article class="card reveal">
+            <h3 class="a__h">{s.name}</h3>
+            <p class="muted a__p">{s.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING APPROACH ============ -->
+  <section class="section section--ink">
+    <div class="shell-tight pric">
+      <div class="ornament ornament--center ornament--short reveal"><span>&#9670;</span></div>
+      <p class="eyebrow reveal" style="margin-top:var(--sp-5)">Pricing</p>
+      <h2 class="pric__h reveal">Quoted by Scope and by Department</h2>
+      <p class="pric__p reveal">
+        There is no price list here, and that is deliberate. A computer science
+        project with a deployed system and a sociology project with four hundred
+        questionnaires are not the same job, and pretending otherwise would mean
+        overcharging one of you.
+      </p>
+      <p class="pric__p reveal">
+        Tell us your department, your topic, and what your supervisor is actually
+        asking for. You get a figure for the whole thing, broken into the parts,
+        so you can drop anything you would rather do yourself.
+      </p>
+      <div class="cluster reveal" style="justify-content:center; margin-top: var(--sp-6)">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I need help with my project. My department is ')} target="_blank" rel="noopener noreferrer">Get A Quote</a>
+        <a class="btn btn--lg btn--ghost ghost-on-ink" href="/contact">Send Details</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">How It Works</p>
+        <h2>Built Around Your Supervisor, Not Around Us</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">01</span><div><h3>Send the Brief</h3><p class="muted">Your department, topic, deadline, and whatever your supervisor has written down. A photo of the handout is fine.</p></div></li>
+        <li class="step reveal"><span class="step__n">02</span><div><h3>We Scope and Quote</h3><p class="muted">Broken into parts, so you can take the write-up only, the implementation only, or everything.</p></div></li>
+        <li class="step reveal"><span class="step__n">03</span><div><h3>Chapter by Chapter</h3><p class="muted">Work comes back in pieces you can take to your supervisor, so corrections happen early instead of at the end.</p></div></li>
+        <li class="step reveal"><span class="step__n">04</span><div><h3>Implementation in Parallel</h3><p class="muted">Where there is a system to build, Redye Studio builds it alongside the writing so the two describe the same thing.</p></div></li>
+        <li class="step reveal"><span class="step__n">05</span><div><h3>Defence Ready</h3><p class="muted">Final document, working system, slides, and the questions the panel is likely to ask.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section section--sink">
+    <div class="shell-tight ctaband">
+      <h2 class="reveal">Send Your Topic and Your Deadline</h2>
+      <p class="reveal">
+        Even if the deadline is uncomfortably close. We will tell you honestly
+        whether it can be done well in the time you have.
+      </p>
+      <div class="cluster reveal" style="justify-content:center">
+        <a class="btn btn--lg" href={wa('Hi MD Writers, I need help with my project')} target="_blank" rel="noopener noreferrer">Chat On WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .partner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(var(--sp-4), 3vw, var(--sp-6));
+    align-items: start;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: clamp(var(--sp-5), 4vw, var(--sp-7));
+  }
+  .partner__mark {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule);
+    color: var(--accent);
+  }
+  .partner__mark svg { width: 24px; height: 24px; }
+  .partner__h { font-size: var(--step-2); margin-block: var(--sp-2) var(--sp-4); }
+  .partner__p { max-width: 64ch; }
+
+  .a__h { font-size: var(--step-1); }
+  .a__p { margin-top: var(--sp-3); font-size: var(--step-0); }
+
+  .pric { text-align: center; }
+  .pric__h { margin-top: var(--sp-4); font-size: var(--step-3); color: #f5f1ea; }
+  .pric__p { margin: var(--sp-5) auto 0; max-width: 62ch; color: #a9a197; line-height: 1.8; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; }
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(var(--sp-4), 3vw, var(--sp-6));
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--rule);
+  }
+  .step:last-child { border-bottom: 1px solid var(--rule); }
+  .step__n {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 2.4ch;
+  }
+  .step h3 { font-size: var(--step-1); }
+  .step p { margin-top: .4rem; font-size: var(--step-0); max-width: 62ch; }
+
+  .ctaband { text-align: center; }
+  .ctaband h2 { font-size: var(--step-3); }
+  .ctaband p { margin: var(--sp-4) auto var(--sp-6); max-width: 54ch; color: var(--fg-muted); }
+  .ghost-on-ink { color: #f0ece4; border-color: #3a332b; }
+  .ghost-on-ink:hover { border-color: var(--gold-lift); color: var(--gold-lift); }
+
+  @media (max-width: 620px) {
+    .partner { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,201 @@
+---
+import { nav, site, wa } from '../data/site.js';
+import Wordmark from './Wordmark.astro';
+const { pathname } = Astro.url;
+const isActive = (href) => pathname === href || (href !== '/' && pathname.startsWith(href));
+---
+
+<header class="hdr" id="hdr">
+  <div class="shell hdr__in">
+    <a href="/" class="hdr__brand" aria-label={`${site.name} home`}>
+      <Wordmark height={26} />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Main">
+      {nav.map((i) => (
+        <a href={i.href} class:list={['hdr__link', { 'is-active': isActive(i.href) }]}>{i.label}</a>
+      ))}
+    </nav>
+
+    <div class="hdr__act">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" type="button">
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+
+      <a class="btn btn--sm hdr__cta" href={wa('Hi MD Writers, I want to discuss a project')} target="_blank" rel="noopener noreferrer">Start A Project</a>
+
+      <button class="icon-btn hdr__burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" type="button">
+        <span class="burger"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav class="drawer__nav" aria-label="Mobile">
+    <a href="/" class="drawer__link">Home</a>
+    {nav.map((i) => <a href={i.href} class="drawer__link">{i.label}</a>)}
+    <a href="/contact" class="drawer__link">Contact</a>
+  </nav>
+  <a class="btn drawer__cta" href={wa('Hi MD Writers, I want to discuss a project')} target="_blank" rel="noopener noreferrer">Start A Project</a>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 90;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(165%) blur(14px);
+    -webkit-backdrop-filter: saturate(165%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .hdr.is-stuck { border-bottom-color: var(--rule); }
+
+  .hdr__in { display: flex; align-items: center; gap: var(--sp-5); }
+  .hdr__brand { margin-right: auto; display: flex; align-items: center; }
+
+  .hdr__nav { display: flex; gap: clamp(.9rem, 1.8vw, 1.7rem); }
+
+  .hdr__link {
+    position: relative;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--fg-muted);
+    padding-block: .35rem;
+    transition: color var(--dur) var(--ease);
+  }
+  .hdr__link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+  .hdr__link:hover { color: var(--fg); }
+  .hdr__link:hover::after,
+  .hdr__link.is-active::after { transform: scaleX(1); }
+  .hdr__link.is-active { color: var(--fg); }
+
+  .hdr__act { display: flex; align-items: center; gap: var(--sp-3); }
+
+  .icon-btn {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    color: var(--fg-muted);
+    border: 1px solid transparent;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .icon-btn:hover { color: var(--accent); border-color: var(--rule); }
+
+  .ico-moon { display: none; }
+  :global([data-theme='dark']) .ico-sun { display: none; }
+  :global([data-theme='dark']) .ico-moon { display: block; }
+
+  .hdr__burger { display: none; }
+  .burger { display: grid; gap: 4.5px; width: 19px; }
+  .burger i {
+    display: block; height: 1.6px; width: 100%;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+  .is-open .burger i:nth-child(1) { transform: translateY(6.1px) rotate(45deg); }
+  .is-open .burger i:nth-child(2) { opacity: 0; }
+  .is-open .burger i:nth-child(3) { transform: translateY(-6.1px) rotate(-45deg); }
+
+  /* ---- drawer ---- */
+  .drawer {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    width: min(86vw, 340px);
+    height: calc(100dvh - var(--header-h));
+    z-index: 95;
+    background: var(--surface);
+    border-left: 1px solid var(--rule);
+    padding: var(--sp-6) var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .42s var(--ease), visibility .42s;
+    overflow-y: auto;
+  }
+  .drawer.is-open { transform: none; visibility: visible; }
+  .drawer__nav { display: grid; }
+  .drawer__link {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    padding-block: .62rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .drawer__link:hover { color: var(--accent); }
+  .drawer__cta { width: 100%; }
+
+  .scrim {
+    position: fixed; inset: 0; z-index: 94;
+    background: rgba(10, 9, 8, .5);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .scrim.is-on { opacity: 1; }
+
+  @media (max-width: 1040px) {
+    .hdr__nav { display: none; }
+    .hdr__burger { display: grid; }
+    .hdr__cta { display: none; }
+  }
+</style>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr?.classList.toggle('is-stuck', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // theme
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+
+  // drawer
+  const burger = document.getElementById('burgerBtn');
+  const drawer = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+
+  function setDrawer(open) {
+    drawer?.classList.toggle('is-open', open);
+    burger?.classList.toggle('is-open', open);
+    burger?.setAttribute('aria-expanded', String(open));
+    drawer?.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (scrim) {
+      if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-on')); }
+      else { scrim.classList.remove('is-on'); setTimeout(() => { scrim.hidden = true; }, 350); }
+    }
+  }
+
+  burger?.addEventListener('click', () => setDrawer(!drawer?.classList.contains('is-open')));
+  scrim?.addEventListener('click', () => setDrawer(false));
+  drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) setDrawer(false);
+  });
+</script>
