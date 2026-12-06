@@ -619,3 +619,16 @@ input, select, textarea, button { font-family: var(--font-sans); }
 
 /* Optical sizing does the work a hand-tuned size would: let it. */
 body { font-optical-sizing: auto; }
+
+/* Centred prose is a pull-quote, not a paragraph.
+   A 62ch centred block runs to five lines and both edges rag unevenly, which
+   reads as an accident rather than a decision. A shorter measure plus balanced
+   wrapping gives it an even silhouette. */
+.edge__p,
+.pric__p,
+.proof p,
+.ctaband p {
+  max-width: 54ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}

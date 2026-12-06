@@ -63,7 +63,8 @@ const isActive = (href) => pathname === href || (href !== '/' && pathname.starts
   .hdr.is-stuck { border-bottom-color: var(--rule); }
 
   .hdr__in { display: flex; align-items: center; gap: var(--sp-5); }
-  .hdr__brand { margin-right: auto; display: flex; align-items: center; }
+  /* 44px minimum tap target, measured at 29px before. */
+  .hdr__brand { margin-right: auto; display: flex; align-items: center; min-height: 44px; }
 
   .hdr__nav { display: flex; gap: clamp(.9rem, 1.8vw, 1.7rem); }
 
@@ -93,7 +94,8 @@ const isActive = (href) => pathname === href || (href !== '/' && pathname.starts
   .hdr__act { display: flex; align-items: center; gap: var(--sp-3); }
 
   .icon-btn {
-    width: 40px; height: 40px;
+    /* 44px, not 40: this is a thumb target on a phone. */
+    width: 44px; height: 44px;
     display: grid; place-items: center;
     color: var(--fg-muted);
     border: 1px solid transparent;

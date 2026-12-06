@@ -396,4 +396,16 @@ const money = (v) => (Array.isArray(v) ? `₦${v[0].toLocaleString()} – ₦${v
     .ptable th, .ptable td { padding: var(--sp-3) var(--sp-2); }
     .ptable td { font-size: var(--step-0); }
   }
+
+  /* Measured at a 375px viewport: the table ran 8px past the edge. Drop the
+     outer cell padding entirely, let long titles wrap, and keep only the
+     figures unbreakable. */
+  @media (max-width: 420px) {
+    .ptable th:first-child, .ptable td:first-child { padding-left: 0; }
+    .ptable th:last-child, .ptable td:last-child { padding-right: 0; }
+    .ptable th, .ptable td { padding-inline: .3rem; }
+    .ptable tbody th { overflow-wrap: anywhere; }
+    .ptable__n { overflow-wrap: anywhere; }
+    .ptable td { font-size: var(--step--1); }
+  }
 </style>
