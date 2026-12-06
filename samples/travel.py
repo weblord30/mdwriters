@@ -156,6 +156,27 @@ PRACTICAL = [
 ]
 
 
+def typographic(html):
+    """Curl the quotes in the prose, and only in the prose.
+
+    Straight quotes are the single clearest giveaway that a page was never
+    typeset. This runs on the markup after the style block, so the CSS keeps
+    its own quoting, and it skips anything inside a tag so attributes survive.
+    """
+    import re
+    RSQUO, LDQUO, RDQUO, LSQUO = "’", "“", "”", "‘"
+    head, sep, body = html.partition("</style>")
+    parts = re.split(r"(<[^>]*>)", body)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        t = re.sub(r"(?<=[A-Za-z0-9])'", RSQUO, t)
+        t = re.sub(r'"(?=\S)', LDQUO, t)
+        t = t.replace('"', RDQUO)
+        t = t.replace("'", LSQUO)
+        parts[i] = t
+    return head + sep + "".join(parts)
+
+
 def paras(t):
     return '\n'.join(f'<p>{p.strip()}</p>' for p in t.strip().split('\n\n'))
 
@@ -589,7 +610,7 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
 
 def build():
     hp = os.path.join(tempfile.gettempdir(), 'mdw-sample-travel.html')
-    open(hp, 'w', encoding='utf-8').write(HTML)
+    open(hp, 'w', encoding='utf-8').write(typographic(HTML))
     raw = os.path.join(tempfile.gettempdir(), 'mdw-sample-travel-raw.pdf')
     subprocess.run([
         EDGE, '--headless=old', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',

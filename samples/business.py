@@ -106,6 +106,27 @@ SUMMARY = [
 ]
 
 
+def typographic(html):
+    """Curl the quotes in the prose, and only in the prose.
+
+    Straight quotes are the single clearest giveaway that a page was never
+    typeset. This runs on the markup after the style block, so CSS keeps its
+    own quoting, and it skips anything inside a tag so attributes survive.
+    """
+    import re
+    RSQUO, LDQUO, RDQUO, LSQUO = "’", "“", "”", "‘"
+    head, sep, body = html.partition('</style>')
+    parts = re.split(r'(<[^>]*>)', body)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        t = re.sub(r"(?<=[A-Za-z0-9])'", RSQUO, t)
+        t = re.sub(r'"(?=[^ ])', LDQUO, t)
+        t = t.replace('"', RDQUO)
+        t = t.replace("'", LSQUO)
+        parts[i] = t
+    return head + sep + ''.join(parts)
+
+
 def paras(text):
     return '\n'.join(f'<p>{p.strip()}</p>' for p in text.strip().split('\n\n'))
 
@@ -462,7 +483,7 @@ HTML = f"""<!DOCTYPE html>
 def build():
     html_path = os.path.join(tempfile.gettempdir(), 'mdw-sample-business.html')
     with open(html_path, 'w', encoding='utf-8') as f:
-        f.write(HTML.replace('#fav', '#faf8f5'))
+        f.write(typographic(HTML).replace('#fav', '#faf8f5'))
 
     raw = os.path.join(tempfile.gettempdir(), 'mdw-sample-business-raw.pdf')
     profile = os.path.join(tempfile.gettempdir(), 'mdw-edge-pdf')
