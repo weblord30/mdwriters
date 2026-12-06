@@ -287,7 +287,13 @@ import { wa } from '../data/site.js';
   }
 
   /* ---------- edge ---------- */
+  /* .shell-read holds its children flush left on purpose, which is right for
+     prose and wrong here: this block is centred, so every child centres inside
+     its own left-hugging box while .edge__p (margin auto) centres in the full
+     shell, putting the paragraph on a different axis to the heading. Centre
+     the children and they share one axis. */
   .edge { text-align: center; }
+  .edge > .shell-read > * { margin-inline: auto; }
   .edge__eyebrow { margin-top: var(--sp-5); }
   .edge__h {
     margin-top: var(--sp-4);
