@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Cookbook sample: twelve pages of a Lagos home-cooking book.
+Cookbook sample: twelve pages of a home-cooking book.
 
 Art-directed around ingredients rather than plated hero shots. That was a
 decision, not a compromise: the free photography libraries have no styled
@@ -31,10 +31,10 @@ PAGE_W_IN, PAGE_H_IN = 7.5, 9.25        # a cookbook is wider than a novel
 CREAM = (0.984, 0.976, 0.961)
 
 TITLE = 'Pepper And Patience'
-SUB = 'Everyday Cooking From A Lagos Kitchen'
-AUTHOR = 'Adunni Ojo-Tanimowo'
-IMPRINT = 'Harmattan Table'
-CITY = 'Lagos'
+SUB = 'Everyday Cooking, And The Time It Actually Takes'
+AUTHOR = 'Marin Delacroix'
+IMPRINT = 'Copper Pot Press'
+CITY = 'London'
 YEAR = '2026'
 CHAPTER_NO = 'One'
 CHAPTER = 'Build The Base First'
@@ -53,24 +53,24 @@ A base is three things cooked past the point where you think they are done: pepp
 
 Make it in quantity. It keeps a week in the fridge and three months in the freezer, and having it already made is the difference between cooking on a Wednesday and ordering in.
 
-Buy the peppers the day you cook them if you can. Tatashe goes soft in the bag by the third day, and soft tatashe makes a base that tastes faintly of nothing."""
+Buy the peppers the day you cook them if you can. They go soft in the bag by the third day, and a soft pepper makes a base that tastes faintly of nothing."""
 
 R1_TITLE = 'The Base, Made Properly'
-R1_HEAD = """The ground pepper base, and the only recipe here you will make more than once a month. The quantities look large. They are not: this is four dinners, and it reduces by half."""
+R1_HEAD = """The one recipe here you will make more than once a month. The quantities look large. They are not: this is four dinners, and it reduces by half."""
 R1_META = [('Makes', 'About 1.2 litres'), ('Active', '20 minutes'), ('Total', '1 hour 10'), ('Keeps', '1 week, or 3 months frozen')]
 R1_ING = [
-    ('6', 'red bell peppers, tatashe, seeded'),
-    ('4', 'scotch bonnets, fewer if you are feeding children'),
+    ('6', 'red peppers, seeded'),
+    ('2', 'hot chillies, fewer if you are feeding children'),
     ('3', 'large red onions, one reserved'),
     ('8', 'plum tomatoes, or 1 tin of good chopped'),
-    ('180 ml', 'groundnut oil'),
+    ('180 ml', 'a plain oil, not olive'),
     ('2 tbsp', 'tomato paste'),
     ('1 tsp', 'dried thyme'),
     ('2', 'bay leaves'),
     ('', 'Salt, to taste, then a little more'),
 ]
 R1_STEPS = [
-    'Blend the peppers, scotch bonnets, two onions and the tomatoes until smooth. Add no water; if the blender complains, work in two batches rather than loosening it.',
+    'Blend the peppers, chillies, two onions and the tomatoes until smooth. Add no water; if the blender complains, work in two batches rather than loosening it.',
     'Pour the blend into a wide pan over a medium heat, uncovered, and leave it thirty to forty minutes, stirring now and then. It is ready for the next step when the volume has dropped by a third and the colour has gone from pink to dull brick.',
     'Meanwhile, dice the reserved onion. Heat the oil in a second pan until a scrap of it sizzles, then cook the onion until soft and just colouring at the edges, about eight minutes.',
     'Add the tomato paste and fry it in the oil for two full minutes. This step is short and it is the one people skip. Fried paste tastes of tomato; unfried paste tastes of tin.',
@@ -80,29 +80,29 @@ R1_STEPS = [
 ]
 R1_NOTE = 'If the oil has not separated it is not ready, whatever the clock says. The reverse holds too: once it has, you can stop.'
 
-R2_TITLE = 'Pepper Soup, For A Cold Or A Long Day'
-R2_HEAD = """Not built on the base. This one is clear, thin and aggressive, and it is finished in the time it takes to lay the table. The spice mix is the whole dish, so buy it from somebody who sells a lot of it."""
+R2_TITLE = 'Clear Broth, For A Cold Or A Long Day'
+R2_HEAD = """Not built on the base. This one is clear, thin and aggressive, and it is finished in the time it takes to lay the table. The spice is the whole dish, so buy it from somebody who sells a lot of it."""
 R2_META = [('Serves', '4'), ('Active', '15 minutes'), ('Total', '35 minutes')]
 R2_ING = [
-    ('1 kg', 'goat meat on the bone, or catfish steaks'),
-    ('2 tbsp', 'pepper soup spice'),
+    ('1 kg', 'meat on the bone, or firm fish steaks'),
+    ('2 tbsp', 'whole spice, coarsely ground'),
     ('1', 'onion, quartered'),
-    ('2', 'scotch bonnets, whole and pricked'),
-    ('1 handful', 'scent leaf, or basil'),
+    ('2', 'hot chillies, whole and pricked'),
+    ('1 handful', 'basil, or any soft green herb'),
     ('1', 'stock cube'),
     ('1.2 litres', 'water'),
     ('', 'Salt'),
 ]
 R2_STEPS = [
     'Put the meat, onion, stock cube and half the spice in a pot with the water. Bring to a boil, then down to a simmer.',
-    'Simmer until the meat gives when pressed: forty minutes for goat, eight for fish. Skim whatever rises.',
-    'Add the rest of the spice and the whole scotch bonnets. Simmer ten minutes more. Do not burst the peppers unless you mean it.',
-    'Off the heat, tear in the scent leaf. Cover for two minutes, then serve, with the peppers left in the pot.',
+    'Simmer until the meat gives when pressed: forty minutes on the bone, eight for fish. Skim whatever rises.',
+    'Add the rest of the spice and the whole chillies. Simmer ten minutes more. Do not burst them unless you mean it.',
+    'Off the heat, tear in the herbs. Cover for two minutes, then serve, with the chillies left in the pot.',
 ]
-R2_NOTE = 'Catfish needs the spice added at the start instead, or it tastes like boiled fish wearing a hat.'
+R2_NOTE = 'Fish needs the spice added at the start instead, or it tastes like boiled fish wearing a hat.'
 
 TECH_TITLE = 'Knowing When The Oil Has Broken'
-TECH_INTRO = """Almost every instruction in Nigerian cooking that says until the oil separates is describing the same visual event, and nobody ever describes what it looks like. Here it is."""
+TECH_INTRO = """Half the recipes you will ever read say cook until the oil separates, and not one of them tells you what that looks like. Here it is."""
 TECH = [
     ('What You Are Watching For',
      'A clear, deep red oil rising and pooling at the edges of the pan and in the tracks your spoon leaves. Not a sheen across the whole surface. Distinct pools you could spoon off.'),
@@ -367,10 +367,6 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
     <div class="ing">
       <h3>Ingredients</h3>
       <ul>{''.join(f'<li><b>{q}</b> {d}</li>' if q else f'<li><i>{d}</i></li>' for q, d in R2_ING)}</ul>
-      <figure style="margin-top:16pt">
-        <img src="{img('dried-fish')}" alt="" style="height:1.7in">
-        <figcaption>Dried fish, hung rather than bagged.</figcaption>
-      </figure>
     </div>
     <div class="method">
       <p class="steps-h">Method</p>
@@ -401,7 +397,6 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TI
     <li><span>Chapter Opener</span>{credit_line('chillies')}</li>
     <li><span>Spice Stall</span>{credit_line('spice-bowls')}</li>
     <li><span>Tomatoes Plate</span>{credit_line('tomatoes')}</li>
-    <li><span>Dried Fish</span>{credit_line('dried-fish')}</li>
     <li><span>Aromatics</span>{credit_line('onion')}</li>
   </ul>
 </section>
@@ -453,7 +448,7 @@ def build():
                  [2, R1_TITLE, 8], [2, R2_TITLE, 10], [2, TECH_TITLE, 11],
                  [2, 'Picture Credits', 12]])
     doc.set_metadata({'title': TITLE, 'author': AUTHOR, 'subject': SUB,
-                      'keywords': 'cookbook, nigerian cooking, west african'})
+                      'keywords': 'cookbook, home cooking, recipes'})
 
     out = os.path.join(OUT_DIR, 'cookbook-chapter.pdf')
     doc.save(out, garbage=4, deflate=True)

@@ -7,7 +7,7 @@ export const site = {
   tagline: 'Ghostwriting & Publishing',
   strapline: 'Confidential · Original · On Time',
   description:
-    'A Lagos ghostwriting and publishing house. Books written, designed and ' +
+    'A ghostwriting and publishing house. Books written, designed and ' +
     'published for authors, founders and creators, plus the research tools we ' +
     'built for our own titles.',
   url: 'https://mdwriters.vercel.app',
@@ -15,7 +15,7 @@ export const site = {
 
   phone: '2347070335742',
   email: 'creative.mdwriters@gmail.com',
-  location: 'Lagos, Nigeria',
+  location: 'Fully Remote',
 };
 
 /** Build a WhatsApp deep link with an optional prefilled message. */

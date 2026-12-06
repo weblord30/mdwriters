@@ -33,7 +33,7 @@ TITLE = 'The Quiet Quarter'
 SUB = 'Why The Business You Can Describe In One Sentence Is The One That Survives'
 AUTHOR = 'O. R. Fasanya'
 IMPRINT = 'Northbank Press'
-CITY = 'Lagos'
+CITY = 'London'
 YEAR = '2026'
 CHAPTER_NO = 'Chapter Four'
 CHAPTER = 'The Cost Of Being Interesting'
@@ -78,7 +78,7 @@ STEPS = [
      'Draw a line under the top third. Everything below it needs either a named owner and a date by which it will move up, or a date on which it stops.'),
 ]
 
-CASE_TITLE = 'A Printer In Surulere'
+CASE_TITLE = 'A Printer With Nine Staff'
 CASE = """A commercial printer with nine staff ran this exercise over two afternoons. Eleven activities went on the wall. Large-format signage, twelve per cent of the hours, produced forty-one per cent of the revenue. Branded stationery, which the founder had started the business doing and still described first when anyone asked, produced four per cent on nineteen per cent of the hours.
 
 They did not close stationery. They stopped selling it, kept it for existing clients at a higher price, and moved two people onto signage. Revenue in the following year was up thirty-one per cent on the same headcount and the same floor.
