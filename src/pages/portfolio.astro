@@ -10,7 +10,7 @@ import { wa } from '../data/site.js';
 const samples = [
   { name: 'Cookbook Spread', kind: 'Cookbook', pages: '12 pages', copy: 'A chapter opener, two full recipes and a technique page, showing how headnotes, ingredient columns and step numbering sit together.', ready: false },
   { name: 'Travel Guide Chapter', kind: 'Travel Guide', pages: '16 pages', copy: 'One complete destination chapter with a drawn map, framed photography with credits, an at-a-glance box and a day itinerary.', ready: false },
-  { name: 'Business Book Chapter', kind: 'Business', pages: '10 pages', copy: 'A chapter with a pull quote, a framework diagram, a case box and an end-of-chapter summary.', ready: false },
+  { name: 'Business Book Chapter', kind: 'Business', pages: '9 pages', copy: 'A full chapter at 6 x 9, set to flow the way a printed book does: drop cap, pull quote, a numbered framework, a drawn data figure, a tinted case study and an end-of-chapter summary.', ready: true, href: '/samples/mdwriters-business-chapter.pdf' },
   { name: 'Memoir Opening', kind: 'Memoir', pages: '8 pages', copy: 'A first chapter with a drop cap, a section break ornament and a photograph plate, showing how a life story is paced on the page.', ready: false },
 ];
 
@@ -75,7 +75,7 @@ const craft = [
             <h3 class="sample__h">{s.name}</h3>
             <p class="muted sample__p">{s.copy}</p>
             {s.ready
-              ? <a class="link" href="#">Download The Sample &rarr;</a>
+              ? <a class="link" href={s.href} target="_blank" rel="noopener noreferrer">Download The Sample &rarr;</a>
               : <p class="sample__soon"><span class="dot" aria-hidden="true"></span> In production</p>}
           </article>
         ))}
