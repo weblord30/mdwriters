@@ -31,6 +31,10 @@ CREAM = (0.980, 0.972, 0.957)
 
 TITLE = 'The Quiet Quarter'
 SUB = 'Why The Business You Can Describe In One Sentence Is The One That Survives'
+AUTHOR = 'O. R. Fasanya'
+IMPRINT = 'Northbank Press'
+CITY = 'Lagos'
+YEAR = '2026'
 CHAPTER_NO = 'Chapter Four'
 CHAPTER = 'The Cost Of Being Interesting'
 
@@ -110,7 +114,13 @@ def first_para_dropcap(text):
     """Drop cap on the opening word only. Set as a span, not ::first-letter,
     because print engines disagree about ::first-letter inside a float."""
     t = text.strip()
-    return f'<p class="opener"><span class="dc">{t[0]}</span>{t[1:]}</p>'
+    # Drop cap, then the next few words in small caps. Standard book practice
+    # and it stops the cap from floating unsupported.
+    rest = t[1:]
+    cut = rest.find(' ', 24)
+    lead, tail = (rest[:cut], rest[cut:]) if cut > 0 else (rest, '')
+    return (f'<p class="opener"><span class="dc">{t[0]}</span>'
+            f'<span class="lead">{lead}</span>{tail}</p>')
 
 
 # Framework diagram, drawn rather than fetched: four stacked bars whose width
@@ -142,7 +152,7 @@ HTML = f"""<!DOCTYPE html>
 <style>
   /* Margins live on @page, so body copy flows and fills each sheet the way a
      book does. Pinning one block per page left pages two-thirds empty. */
-  @page {{ size: {PAGE_W_IN}in {PAGE_H_IN}in; margin: 0.82in 0.7in 0.78in 0.78in; }}
+  @page {{ size: {PAGE_W_IN}in {PAGE_H_IN}in; margin: 0.95in 0.72in 0.82in 0.8in; }}
   * {{ box-sizing: border-box; }}
   html, body {{ margin: 0; padding: 0; }}
   body {{
@@ -155,7 +165,7 @@ HTML = f"""<!DOCTYPE html>
   }}
   /* A sheet is a page given over to one thing: half title, colophon. */
   .sheet {{
-    height: calc({PAGE_H_IN}in - 1.6in);
+    height: calc({PAGE_H_IN}in - 1.77in);
     break-after: page;
     display: flex;
     flex-direction: column;
@@ -172,6 +182,9 @@ HTML = f"""<!DOCTYPE html>
   p {{ margin: 0; text-align: justify; hyphens: auto; }}
   p + p {{ text-indent: 1.15em; }}
   .opener {{ text-indent: 0; }}
+  .opener .lead {{
+    font-variant-caps: all-small-caps; letter-spacing: .07em;
+  }}
   .dc {{
     float: left;
     font-family: 'Playfair Display', Georgia, serif;
@@ -181,26 +194,65 @@ HTML = f"""<!DOCTYPE html>
   }}
 
   /* ---- half title ---- */
-  .sheet--mid h1 {{
+  /* half title: the title alone, small, high on the page */
+  .ht {{
+    font-family: 'Playfair Display', serif; font-size: 13pt; font-weight: 500;
+    letter-spacing: .09em; text-transform: uppercase; color: #6d6456;
+    text-align: center;
+  }}
+
+  /* title page */
+  .sheet--title {{ justify-content: space-between; text-align: center; padding-top: 1.1in; }}
+  .sheet--title h1 {{
     font-family: 'Playfair Display', serif; font-weight: 700;
-    font-size: 30pt; line-height: 1.08; margin: 0; letter-spacing: -.01em;
+    font-size: 33pt; line-height: 1.04; margin: 0; letter-spacing: -.015em;
   }}
-  .sheet--mid .sub {{
-    font-family: 'Archivo', sans-serif; font-size: 7.6pt; font-weight: 600;
-    letter-spacing: .17em; text-transform: uppercase; color: #8d8275;
-    margin-top: 16pt; line-height: 1.75;
+  .sheet--title .sub {{
+    font-family: 'Archivo', sans-serif; font-size: 7.4pt; font-weight: 600;
+    letter-spacing: .19em; text-transform: uppercase; color: #8d8275;
+    margin: 0 auto; max-width: 20em; line-height: 1.9;
   }}
-  .rule {{ width: 48pt; height: 1px; background: #c9b27a; margin: 20pt auto; }}
-  .sheet--mid .imprint {{
+  .sheet--title .byline {{
+    font-family: 'Playfair Display', serif; font-size: 13.5pt;
+    font-style: italic; color: #2a251e; margin-bottom: 28pt;
+  }}
+  .sheet--title .imprint {{
+    font-family: 'Archivo', sans-serif; font-size: 7.4pt; font-weight: 700;
+    letter-spacing: .26em; text-transform: uppercase; color: #1d1a16; line-height: 2;
+  }}
+  .sheet--title .imprint span {{ font-weight: 500; color: #9a9083; letter-spacing: .22em; }}
+  .rule {{ width: 44pt; height: 1px; background: #c9b27a; margin: 18pt auto; }}
+
+  /* copyright */
+  .fine {{
+    text-align: left; font-size: 7.6pt; line-height: 1.7; color: #6d6456;
+    text-indent: 0 !important;
+  }}
+  .fine + .fine {{ margin-top: 9pt; }}
+
+  /* epigraph */
+  .sheet--epi {{ justify-content: center; }}
+  .sheet--epi blockquote {{ margin: 0 auto; max-width: 20em; text-align: center; }}
+  .sheet--epi p {{
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 12.5pt; line-height: 1.5; color: #3b342a; text-align: center;
+  }}
+  .sheet--epi cite {{
+    display: block; margin-top: 14pt; font-style: normal;
     font-family: 'Archivo', sans-serif; font-size: 7pt; font-weight: 600;
-    letter-spacing: .24em; text-transform: uppercase; color: #a2988a;
+    letter-spacing: .2em; text-transform: uppercase; color: #9a9083;
   }}
 
   /* ---- chapter opener ---- */
-  .copen {{ padding-top: 0.75in; break-before: page; }}
+  .copen {{ padding-top: 1.05in; break-before: page; }}
   .cno {{
-    font-family: 'Archivo', sans-serif; font-size: 7.4pt; font-weight: 700;
-    letter-spacing: .3em; text-transform: uppercase; color: #8a6508;
+    font-family: 'Playfair Display', serif; font-size: 10pt; font-weight: 500;
+    font-style: italic; letter-spacing: .34em; text-transform: uppercase;
+    color: #a9873a;
+  }}
+  .cno::before {{
+    content: ''; display: block; width: 26pt; height: 2px;
+    background: #c9a227; margin-bottom: 13pt;
   }}
   .ctitle {{
     font-family: 'Playfair Display', serif; font-weight: 600;
@@ -255,6 +307,9 @@ HTML = f"""<!DOCTYPE html>
   .dv {{ font-family: 'Archivo', sans-serif; font-size: 8px; font-weight: 700; fill: #8a6508; }}
   .bar {{ fill: #c9a227; }}
   .bar2 {{ fill: #cdc3b1; }}
+  .fnum {{
+    font-weight: 700; color: #8a6508; letter-spacing: .1em; text-transform: uppercase;
+  }}
   figcaption {{
     font-family: 'Archivo', sans-serif; font-size: 7.2pt; color: #8d8275;
     line-height: 1.5; margin-top: 7pt; letter-spacing: .01em;
@@ -291,17 +346,52 @@ HTML = f"""<!DOCTYPE html>
 </style></head>
 <body>
 
+<!-- half title -->
 <section class="sheet sheet--mid">
-  <h1>{TITLE}</h1>
-  <div class="rule"></div>
-  <p class="sub">{SUB}</p>
+  <p class="ht">{TITLE}</p>
 </section>
 
 <section class="sheet"></section>
 
+<!-- title page -->
+<section class="sheet sheet--title">
+  <div>
+    <h1>{TITLE}</h1>
+    <div class="rule"></div>
+    <p class="sub">{SUB}</p>
+  </div>
+  <div>
+    <p class="byline">{AUTHOR}</p>
+    <p class="imprint">{IMPRINT}<br><span>{CITY}</span></p>
+  </div>
+</section>
+
+<!-- copyright -->
+<section class="sheet sheet--end">
+  <p class="fine">First published by {IMPRINT}, {CITY}, {YEAR}</p>
+  <p class="fine">Copyright &#169; {YEAR} by {AUTHOR}</p>
+  <p class="fine">The moral right of the author has been asserted. All rights
+  reserved. No part of this publication may be reproduced, stored in a
+  retrieval system or transmitted in any form without the prior written
+  permission of the publisher.</p>
+  <p class="fine">The case described in these pages is drawn from the author&#8217;s
+  consulting practice. Identifying details have been changed.</p>
+  <p class="fine">Set in Playfair Display, Source Serif 4 and Archivo.<br>
+  Printed on cream 60gsm. 6 &#215; 9 inches.</p>
+</section>
+
+<!-- epigraph -->
+<section class="sheet sheet--epi">
+  <blockquote>
+    <p>&#8220;Perfection is attained not when there is nothing more to add,
+    but when there is nothing left to take away.&#8221;</p>
+    <cite>Antoine de Saint-Exup&#233;ry</cite>
+  </blockquote>
+</section>
+
 <article class="copen">
-  <p class="cno">{CHAPTER_NO}</p>
-  <h1 class="ctitle">{CHAPTER}</h1>
+  <p class="cno">Four</p>
+  <h1 class="ctitle">The Cost Of Being Interesting</h1>
   <div class="cdash"></div>
 
   {first_para_dropcap(OPENING)}
@@ -320,10 +410,10 @@ HTML = f"""<!DOCTYPE html>
 
   <figure>
     {diagram_svg()}
-    <figcaption>The printer&#8217;s eleven activities, top four shown. The gold bar
-    is share of revenue, the grey bar beneath it share of hours. Stationery, the
-    line the founder described first to anyone who asked, is the one at the
-    bottom.</figcaption>
+    <figcaption><span class="fnum">Figure 4.1</span>&#8195;Eleven activities,
+    top four shown. The gold bar is share of revenue, the grey bar beneath it
+    share of hours. Stationery, the line the founder described first to anyone
+    who asked, is the one at the bottom.</figcaption>
   </figure>
 
   <div class="case">
@@ -334,24 +424,13 @@ HTML = f"""<!DOCTYPE html>
 
   {paras(CLOSE)}
 
-  <div class="brk">&#9670;</div>
+  <div class="brk">&#9670;&#8195;&#9670;&#8195;&#9670;</div>
 
   <div class="summary">
     <p class="lbl">The Chapter In Five Lines</p>
     <ul>{''.join(f'<li>{s}</li>' for s in SUMMARY)}</ul>
   </div>
 </article>
-
-<section class="sheet sheet--end">
-  <p class="mark">MD Writers</p>
-  <p>This is a sample piece. The book, the company and the printer in Surulere
-  were written for it, so that the typesetting can be shown at full resolution
-  without any client&#8217;s work being used to advertise ours.</p>
-  <p>Set in Playfair Display, Source Serif 4 and Archivo. The diagram is drawn
-  as vector, so it stays sharp at any size and carries no licence. Trim 6 x 9
-  inches, the size most non-fiction is printed at.</p>
-  <p>Written, designed and typeset by MD Writers, Lagos.<br>mdwriters.vercel.app</p>
-</section>
 
 </body></html>
 """
@@ -383,23 +462,44 @@ def build():
     for i, page in enumerate(doc):
         page.draw_rect(page.rect, color=None, fill=CREAM, overlay=False)
 
-    # Folios: outer corner, skipping the front matter and the colophon.
+    # Running heads and folios. Real books carry them, and their absence is
+    # the fastest way a PDF reads as a document rather than a book.
+    # Front matter is unnumbered, and a chapter opener never takes a head.
+    FIRST_TEXT_PAGE = 6          # the chapter opener
+    GREY = (0.52, 0.48, 0.42)
+    RULE = (0.80, 0.76, 0.68)
+
     for i, page in enumerate(doc):
         n = i + 1
-        if n <= 3 or n == len(doc):
+        if n < FIRST_TEXT_PAGE:
             continue
         r = page.rect
-        x = r.width - 54 if n % 2 == 0 else 54
-        page.insert_text((x, r.height - 36), str(n),
-                         fontname='helv', fontsize=8, color=(0.55, 0.51, 0.45))
+        verso = (n % 2 == 0)
 
-    doc.set_toc([[1, TITLE, 1], [1, CHAPTER, 3], [2, 'The Subtraction Audit', 5],
-                 [2, CASE_TITLE, 8], [2, 'The Chapter In Five Lines', 9]])
+        # Folio, centred under the text block: quieter than an outer corner
+        # and it survives a page that ends short.
+        page.insert_text((r.width / 2 - 6, r.height - 40), str(n),
+                         fontname='tiro', fontsize=8.5, color=GREY)
+
+        if n == FIRST_TEXT_PAGE:
+            continue
+
+        head = TITLE.upper() if verso else CHAPTER.upper()
+        head = ' '.join(head)          # letterspaced, the old way
+        fs = 6.4
+        w = pymupdf.get_text_length(head, fontname='helv', fontsize=fs)
+        x = 56 if verso else r.width - 50 - w
+        page.insert_text((x, 56), head, fontname='helv', fontsize=fs, color=GREY)
+        y = 64
+        page.draw_line(pymupdf.Point(56, y), pymupdf.Point(r.width - 50, y),
+                       color=RULE, width=0.4)
+
+    doc.set_toc([[1, TITLE, 3], [1, CHAPTER, 7]])
     doc.set_metadata({
         'title': f'{TITLE} \u2014 Sample Chapter',
-        'author': 'MD Writers',
-        'subject': 'Business book sample, written and designed by MD Writers',
-        'keywords': 'ghostwriting, book design, sample',
+        'author': AUTHOR,
+        'subject': SUB,
+        'keywords': 'business, strategy, small business',
     })
 
     out = os.path.join(OUT_DIR, 'mdwriters-business-chapter.pdf')
