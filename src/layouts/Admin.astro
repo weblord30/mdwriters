@@ -32,9 +32,13 @@ const { title = 'Admin', authed = false } = Astro.props;
       <span class="abar__tag">Admin</span>
     </a>
     {authed && (
-      <form method="POST" action="/api/admin/logout">
-        <button class="abar__out" type="submit">Sign Out</button>
-      </form>
+      <div class="abar__right">
+        <a class="abar__out" href="/admin/deliver">Deliver</a>
+        <a class="abar__out" href="/admin/setup">Setup</a>
+        <form method="POST" action="/api/admin/logout">
+          <button class="abar__out" type="submit">Sign Out</button>
+        </form>
+      </div>
     )}
   </header>
 
@@ -109,6 +113,9 @@ const { title = 'Admin', authed = false } = Astro.props;
     border: 1px solid var(--line-lift);
     padding: .2rem .5rem;
   }
+  .abar__right { display: flex; align-items: center; gap: .5rem; }
+  a.abar__out { text-decoration: none; display: inline-flex; align-items: center; }
+
   .abar__out {
     background: none;
     border: 1px solid var(--line-lift);
