@@ -7,8 +7,26 @@ export const prerender = false;
 
 if (!isAuthed(Astro.cookies)) return Astro.redirect('/admin', 303);
 
-const origin = Astro.url.origin;
-const callback = `${origin}/api/google/callback`;
+const has = (n) => Boolean(import.meta.env[n] ?? process.env[n]);
+
+/* Both URIs are fixed strings. The old page derived the production one by
+   string-replacing 127.0.0.1 out of the current origin, which never matched
+   (the dev server serves localhost), so the page printed the local URI twice
+   and sent you to the console with the wrong value. */
+const LOCAL_URI = 'http://localhost:4321/api/google/callback';
+const PROD_URI = `${site.url}/api/google/callback`;
+
+const hasCreds = has('GOOGLE_CLIENT_ID') && has('GOOGLE_CLIENT_SECRET');
+const hasToken = has('GOOGLE_REFRESH_TOKEN');
+
+/* Three stages, so the page answers "where am I" before it answers "what next".
+   The first two are known from the environment; the third only a live API call
+   can prove, so it stays pending until the check runs. */
+const stages = [
+  { key: 'creds', label: 'Credentials', done: hasCreds },
+  { key: 'token', label: 'Refresh Token', done: hasToken },
+  { key: 'live', label: 'Verified Live', done: false },
+];
 
 const steps = [
   {
@@ -16,73 +34,109 @@ const steps = [
     title: 'Enable The Two APIs',
     body: 'In the Google Cloud console, pick or create a project, then enable the Google Drive API and the Gmail API. Nothing below works until both say Enabled.',
     link: { href: 'https://console.cloud.google.com/apis/library', label: 'Open The API Library' },
+    state: 'manual',
   },
   {
     n: '02',
     title: 'Set Up The Consent Screen',
     body: 'External. App name MD Writers, support email and developer email both creative.mdwriters@gmail.com. Add that same address under Test Users. Scopes can be left empty here, the app asks for them directly.',
     link: { href: 'https://console.cloud.google.com/apis/credentials/consent', label: 'Open The Consent Screen' },
+    state: 'manual',
   },
   {
     n: '03',
     title: 'Create The OAuth Client',
-    body: 'Credentials, then Create Credentials, then OAuth client ID. Application type Web application. Add both redirect URIs shown below, exactly as written. Copy the client ID and secret it gives you.',
+    body: 'Credentials, then Create Credentials, then OAuth client ID. Application type Web application. Add both redirect URIs from the box above, exactly as written. Copy the client ID and secret it gives you.',
     link: { href: 'https://console.cloud.google.com/apis/credentials', label: 'Open Credentials' },
+    state: 'manual',
   },
   {
     n: '04',
     title: 'Put Them In The Environment',
     body: 'GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET go in .env locally and in the Vercel project settings. Restart the dev server, or redeploy, so they load.',
     link: null,
+    state: hasCreds ? 'done' : 'todo',
   },
   {
     n: '05',
     title: 'Grant Consent Once',
-    body: 'Click the button below while signed in as creative.mdwriters@gmail.com. Google shows an unverified-app warning, which is expected for your own app: choose Advanced, then continue. The page that comes back prints a refresh token once.',
+    body: 'Click below while signed in as creative.mdwriters@gmail.com. Google shows an unverified-app warning, which is expected for your own app: choose Advanced, then continue. The page that comes back prints a refresh token once.',
     link: { href: '/api/google/auth', label: 'Start The Google Consent' },
+    state: hasCreds ? (hasToken ? 'done' : 'now') : 'todo',
   },
   {
     n: '06',
     title: 'Save The Refresh Token',
     body: 'Paste it in as GOOGLE_REFRESH_TOKEN, locally and on Vercel, then restart or redeploy. Come back here and run the check.',
     link: null,
+    state: hasToken ? 'done' : 'todo',
   },
 ];
+
+const nextStep = steps.find((s) => s.state === 'now') || steps.find((s) => s.state === 'todo');
 ---
 
 <Admin title="Google Setup" authed={true}>
   <div class="setup">
 
-    <div class="panel">
-      <div class="phead">
-        <h2>Google Setup</h2>
-        <span>One time</span>
-      </div>
-      <p class="intro">
-        One OAuth client covers both Drive and Gmail on
-        <strong>{site.email}</strong>. Work down the list, then run the check at
-        the bottom. It calls the real APIs, so a green result means it genuinely
-        works rather than that the variables merely exist.
+    <header class="shead">
+      <p class="shead__eyebrow">Admin &middot; One Time</p>
+      <h1>Google Setup</h1>
+      <p class="shead__lede">
+        One OAuth client covers both Drive and Gmail on <strong>{site.email}</strong>.
+        Work down the list, then run the check at the bottom. It calls the real
+        APIs, so a green result means it genuinely works rather than that the
+        variables merely exist.
       </p>
 
-      <div class="uris">
-        <p class="label">Authorised Redirect URIs</p>
-        <code>http://localhost:4321/api/google/callback</code>
-        <code>{callback.replace('http://127.0.0.1:4321', 'https://mdwriters.vercel.app')}</code>
-        <p class="hint">Add both. Google matches them character for character.</p>
+      <ol class="track" id="track">
+        {stages.map((s, i) => (
+          <li class={`tr ${s.done ? 'is-done' : ''}`} data-stage={s.key}>
+            <span class="tr__dot">{s.done ? '✓' : i + 1}</span>
+            <span class="tr__label">{s.label}</span>
+          </li>
+        ))}
+      </ol>
+    </header>
+
+    <div class="panel panel--uri">
+      <div class="phead">
+        <h2>Authorised Redirect URIs</h2>
+        <span>Both, character for character</span>
       </div>
+      <div class="uris">
+        <div class="uri">
+          <span class="uri__tag">Local</span>
+          <code>{LOCAL_URI}</code>
+          <button class="copy" type="button" data-copy={LOCAL_URI}>Copy</button>
+        </div>
+        <div class="uri">
+          <span class="uri__tag">Live</span>
+          <code>{PROD_URI}</code>
+          <button class="copy" type="button" data-copy={PROD_URI}>Copy</button>
+        </div>
+      </div>
+      <p class="hint">
+        Google matches these exactly. A missing slash or http in place of https
+        and the consent screen refuses with a redirect_uri_mismatch.
+      </p>
     </div>
 
     <div class="panel">
       <ol class="steps">
         {steps.map((s) => (
-          <li class="step">
-            <span class="step__n">{s.n}</span>
-            <div>
-              <h3>{s.title}</h3>
+          <li class={`step is-${s.state}`}>
+            <span class="step__n">{s.state === 'done' ? '✓' : s.n}</span>
+            <div class="step__b">
+              <h3>
+                {s.title}
+                {s.state === 'now' && <em class="step__flag">You Are Here</em>}
+                {s.state === 'done' && <em class="step__flag step__flag--done">Done</em>}
+              </h3>
               <p>{s.body}</p>
               {s.link && (
-                <a class="btn btn--ghost btn--sm" href={s.link.href}
+                <a class:list={['btn', 'btn--sm', s.state !== 'now' && 'btn--ghost']}
+                   href={s.link.href}
                    target={s.link.href.startsWith('http') ? '_blank' : null}
                    rel="noopener noreferrer">{s.link.label}</a>
               )}
@@ -97,9 +151,14 @@ const steps = [
         <h2>Check It</h2>
         <span>Calls the live APIs</span>
       </div>
-      <div class="row">
-        <button class="btn btn--ghost" type="button" id="btnCheck">Run The Check</button>
-        <button class="btn" type="button" id="btnEmail">Send Myself A Test Email</button>
+      <p class="hint" style="margin-top:0">
+        {nextStep
+          ? `Next up: step ${nextStep.n}, ${nextStep.title.toLowerCase()}.`
+          : 'Everything is in place. Run the check to confirm Drive and Gmail answer.'}
+      </p>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn" type="button" id="btnCheck">Run The Check</button>
+        <button class="btn btn--ghost" type="button" id="btnEmail">Send Myself A Test Email</button>
       </div>
       <div id="out" class="out"></div>
     </div>
@@ -108,50 +167,143 @@ const steps = [
 </Admin>
 
 <style>
-  .setup { max-width: 820px; margin: 0 auto; }
-  .intro { color: var(--mut); font-size: 14px; }
-  .intro strong { color: var(--fg); }
+  .setup { max-width: 860px; margin: 0 auto; }
 
-  .uris { margin-top: 1.4rem; display: grid; gap: .5rem; }
-  .uris .label {
-    font-size: 10.5px; font-weight: 700; letter-spacing: .16em;
+  /* ---------- page head ---------- */
+  .shead { margin-bottom: 1.6rem; }
+  .shead__eyebrow {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--gold); margin: 0 0 .5rem;
+  }
+  .shead h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -.015em; }
+  .shead__lede {
+    color: var(--mut); font-size: 14.5px; max-width: 64ch; margin: .7rem 0 0;
+  }
+  .shead__lede strong { color: var(--fg); font-weight: 600; }
+
+  /* ---------- stage track ---------- */
+  .track {
+    list-style: none; margin: 1.5rem 0 0; padding: 0;
+    display: flex; align-items: center; gap: 0;
+  }
+  .tr {
+    display: flex; align-items: center; gap: .55rem; flex: 1;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .13em;
+    text-transform: uppercase; color: var(--faint); position: relative;
+  }
+  .tr + .tr { padding-left: 1rem; }
+  .tr + .tr::before {
+    content: ''; position: absolute; left: -.2rem; right: calc(100% - .2rem);
+    width: 1.2rem; height: 1px; background: var(--line-lift);
+  }
+  .tr__dot {
+    width: 26px; height: 26px; flex: none; border-radius: 50%;
+    border: 1px solid var(--line-lift); display: grid; place-items: center;
+    font-size: 11px; color: var(--faint); background: var(--panel);
+  }
+  .tr.is-done { color: var(--fg); }
+  .tr.is-done .tr__dot {
+    background: var(--gold); border-color: var(--gold); color: #14110d;
+  }
+
+  /* ---------- redirect URIs ---------- */
+  .panel--uri { border-color: var(--line-lift); }
+  .uris { display: grid; gap: .55rem; }
+  .uri {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+    gap: .7rem; background: var(--panel-2); border: 1px solid var(--line-lift);
+    padding: .55rem .6rem .55rem .7rem;
+  }
+  .uri__tag {
+    font-size: 9.5px; font-weight: 700; letter-spacing: .16em;
     text-transform: uppercase; color: var(--faint);
+    border: 1px solid var(--line-lift); padding: .22rem .45rem;
   }
-  .uris code {
-    display: block; background: var(--panel-2); border: 1px solid var(--line-lift);
-    padding: .6rem .75rem; font-size: 12.5px; color: var(--gold); word-break: break-all;
+  .uri code {
+    font-size: 12.5px; color: var(--gold-lift); word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  .uris .hint { font-size: 12px; color: var(--faint); }
+  .copy {
+    background: none; border: 1px solid var(--line-lift); color: var(--mut);
+    font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; padding: .4rem .7rem; min-height: 32px;
+    cursor: pointer; transition: color .18s, border-color .18s;
+  }
+  .copy:hover { color: var(--gold); border-color: var(--gold); }
+  .copy.is-done { color: var(--good); border-color: var(--good); }
+  .hint { font-size: 12.5px; color: var(--faint); margin: .8rem 0 0; }
 
+  /* ---------- steps ---------- */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; }
   .step {
-    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem;
-    padding-block: 1.15rem; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: auto 1fr; gap: 1.15rem;
+    padding-block: 1.3rem; border-top: 1px solid var(--line); position: relative;
   }
   .step:first-child { border-top: 0; padding-top: 0; }
   .step__n {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.15rem; font-weight: 700; color: var(--gold); min-width: 2.2ch;
+    width: 34px; height: 34px; flex: none; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    letter-spacing: .04em; color: var(--faint);
+    border: 1px solid var(--line-lift); background: var(--panel-2);
   }
-  .step h3 { font-size: 1rem; }
-  .step p { margin: .35rem 0 0; font-size: 13.5px; color: var(--mut); max-width: 62ch; }
-  .step .btn { margin-top: .85rem; }
+  .step.is-done .step__n { background: var(--gold); border-color: var(--gold); color: #14110d; }
+  .step.is-now .step__n { border-color: var(--gold); color: var(--gold); }
+  .step.is-now { background: linear-gradient(90deg, rgba(200,154,31,.07), transparent 70%); }
+  .step h3 {
+    font-size: 1rem; display: flex; align-items: center; gap: .6rem;
+    flex-wrap: wrap;
+  }
+  .step__flag {
+    font-family: 'Archivo', sans-serif; font-style: normal; font-size: 9.5px;
+    font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: #14110d; background: var(--gold); padding: .2rem .45rem;
+  }
+  .step__flag--done { background: none; color: var(--good); border: 1px solid var(--good); }
+  .step p { margin: .4rem 0 0; font-size: 13.5px; color: var(--mut); max-width: 62ch; }
+  .step .btn { margin-top: .9rem; }
   .btn--sm { min-height: 40px; padding: .55rem 1.1rem; font-size: 11.5px; }
 
+  /* ---------- check output ---------- */
   .out { margin-top: 1.1rem; }
   .out:empty { display: none; }
-  .vlist { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; }
-  .vlist li { font-size: 13px; display: flex; gap: .6rem; align-items: baseline; }
-  .vlist code { font-size: 12px; color: var(--mut); }
+  .vlist { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .35rem; }
+  .vlist li {
+    font-size: 12.5px; display: grid; grid-template-columns: 1.1rem 1fr;
+    gap: .55rem; align-items: baseline;
+  }
+  .vlist code {
+    font-size: 12px; color: var(--mut);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
   .yes { color: var(--good); }
   .no { color: var(--bad); }
 
-  @media (max-width: 560px) {
-    .step { grid-template-columns: 1fr; gap: .4rem; }
+  @media (max-width: 620px) {
+    .track { flex-direction: column; align-items: flex-start; gap: .55rem; }
+    .tr + .tr { padding-left: 0; }
+    .tr + .tr::before { display: none; }
+    .uri { grid-template-columns: auto 1fr; }
+    .uri .copy { grid-column: 2; justify-self: start; }
+    .step { grid-template-columns: 1fr; gap: .5rem; }
   }
 </style>
 
 <script>
+  /* copy buttons: the URIs have to go into the console character for character,
+     and hand-selecting a wrapped line is where the typos come from */
+  document.querySelectorAll('.copy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy);
+        b.textContent = 'Copied';
+        b.classList.add('is-done');
+        setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1600);
+      } catch {
+        b.textContent = 'Select It';
+      }
+    });
+  });
+
   const out = document.getElementById('out');
 
   function render(d) {
@@ -159,22 +311,36 @@ const steps = [
       `<li><span class="${ok ? 'yes' : 'no'}">${ok ? '✓' : '✗'}</span><code>${k}</code></li>`
     ).join('');
 
-    let body = `<p class="msg ${d.ready ? 'msg--good' : 'msg--bad'}">`;
+    let body = `<div class="msg ${d.ready ? 'msg--good' : 'msg--bad'}">`;
     if (d.error) {
       body += `<strong>Not working yet.</strong> ${d.error}`;
     } else if (d.missing && d.missing.length) {
       body += `<strong>Still missing ${d.missing.length} variable${d.missing.length > 1 ? 's' : ''}.</strong>`;
     } else {
-      body += `<strong>Connected.</strong>`;
+      body += `<strong>Connected.</strong> Drive and Gmail both answered.`;
     }
     body += `<ul class="vlist">${rows}</ul>`;
     if (d.google) {
-      if (d.google.account) body += `<ul class="vlist"><li><code>account</code> ${d.google.account}</li></ul>`;
-      if (d.google.drive) body += `<ul class="vlist"><li><code>drive</code> ${d.google.drive}</li></ul>`;
-      if (d.google.gmail) body += `<ul class="vlist"><li><code>gmail</code> ${d.google.gmail}</li></ul>`;
+      const extra = [
+        d.google.account && ['account', d.google.account],
+        d.google.drive && ['drive', d.google.drive],
+        d.google.gmail && ['gmail', d.google.gmail],
+      ].filter(Boolean);
+      if (extra.length) {
+        body += `<ul class="vlist">${extra
+          .map(([k, v]) => `<li><span class="yes">✓</span><code>${k}</code> ${v}</li>`)
+          .join('')}</ul>`;
+      }
     }
-    body += `</p>`;
+    body += `</div>`;
     out.innerHTML = body;
+
+    // the third stage is only ever proven by this call
+    const live = document.querySelector('[data-stage="live"]');
+    if (live && d.ready && !d.error) {
+      live.classList.add('is-done');
+      live.querySelector('.tr__dot').textContent = '✓';
+    }
   }
 
   async function run(action, btn) {
@@ -187,7 +353,7 @@ const steps = [
       const res = await fetch('/api/admin/check', { method: 'POST', body: fd });
       render(await res.json());
     } catch (err) {
-      out.innerHTML = `<p class="msg msg--bad"><strong>Could not reach the server.</strong> ${err.message}</p>`;
+      out.innerHTML = `<div class="msg msg--bad"><strong>Could not reach the server.</strong> ${err.message}</div>`;
     } finally {
       btn.disabled = false;
       btn.textContent = label;
