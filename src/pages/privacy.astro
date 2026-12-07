@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const updated = 'December 2026';
+
+const sections = [
+  {
+    h: 'What We Collect',
+    p: [
+      'When you contact us or commission work, we collect only what the job needs: your name, your email address, your WhatsApp number if you reach us there, and the details of the book or project you ask us to produce.',
+      'We do not run advertising trackers, we do not sell data, and we do not build profiles on you.',
+    ],
+  },
+  {
+    h: 'How We Use It',
+    p: [
+      'Your details are used to quote your project, write and deliver it, send you the files, and answer your messages. That is all. We do not use your information for anything you did not ask us to do.',
+    ],
+  },
+  {
+    h: 'Google Account Data',
+    p: [
+      'To deliver finished work we use Google Drive and Gmail through our own MD Writers Google account. When we send you a delivery, we share the specific file with your email address alone and send the email from our account.',
+      'Our use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements. We only access our own Drive and Gmail to share your files with you and to send your delivery email. We never read your Google account, and we never transfer this access to anyone else.',
+    ],
+  },
+  {
+    h: 'Your Manuscript Is Confidential',
+    p: [
+      'Anything you send us, and anything we write for you, is yours. We claim no credit, keep no byline, and never show your manuscript or your project to anyone else. Authorship transfers fully to you on final payment.',
+    ],
+  },
+  {
+    h: 'Who We Share With',
+    p: [
+      'No one, beyond the tools we need to do the work: Google, for storing and sending your files, and our form provider, for receiving your enquiry. We do not share your details with any other third party.',
+    ],
+  },
+  {
+    h: 'How Long We Keep It',
+    p: [
+      'We keep your project files and correspondence for as long as we are working together, and for a reasonable period afterward in case you need a revision or a replacement copy. Ask us to delete your data at any time and we will.',
+    ],
+  },
+  {
+    h: 'Your Rights',
+    p: [
+      'You can ask to see what we hold on you, correct it, or have it deleted. Reach us at the contacts below and we will handle it promptly.',
+    ],
+  },
+  {
+    h: 'Contact',
+    p: [
+      `Questions about this policy, or a request about your data, go to ${site.email}, or message us on WhatsApp. We answer quickly.`,
+    ],
+  },
+];
+---
+
+<Base
+  title="Privacy Policy"
+  description="How MD Writers handles your details and your work. We collect only what a project needs, keep your manuscript confidential, and never sell or share your data."
+>
+
+  <PageHero
+    eyebrow="Privacy Policy"
+    title="Your Work, And Your Details, <em>Stay Yours</em>"
+    lede="A short, honest policy, because a publishing house that asks you to trust it with your book should be plain about what it does with everything else too."
+  />
+
+  <section class="section">
+    <div class="shell-read">
+      <p class="pp__updated reveal">Last updated {updated}</p>
+      {sections.map((s) => (
+        <div class="pp__block reveal">
+          <h2 class="pp__h">{s.h}</h2>
+          {s.p.map((para) => <p class="pp__p">{para}</p>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .pp__updated {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 var(--sp-6);
+  }
+  .pp__block { margin-bottom: var(--sp-6); }
+  .pp__h {
+    font-size: var(--step-1);
+    margin: 0 0 var(--sp-3);
+  }
+  .pp__p {
+    color: var(--fg-muted);
+    font-size: var(--step-0);
+    line-height: 1.8;
+    margin: 0 0 var(--sp-3);
+    max-width: 68ch;
+  }
+</style>
