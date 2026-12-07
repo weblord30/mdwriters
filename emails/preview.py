@@ -9,17 +9,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLE = {
     "CLIENT_NAME":   "Dear Mrs. Adeyemi",
     "CLIENT_EMAIL":  "t.adeyemi@example.com",
-    "PROJECT_TITLE": "The Lagos Kitchen: 100 Recipes From a Yoruba Childhood",
+    "PROJECT_TITLE": "Everyday Slow Cooking: 100 Recipes Worth The Wait",
     "FORMAT":        "6 x 9 in, full colour, print and Kindle",
     "EXTENT":        "148 pages, 41,200 words",
     "TIER":          "PREMIUM",
     "DELIVERY_DATE": "6 December 2026",
     "LINK_EXPIRY":   "30 days",
     "ACCESS_NOTE":   "Signed in as someone else? Switch accounts, or tell me and I will reshare.",
-    "DOWNLOAD_URL":  "https://mdwriters.com/d/sample",
+    "DOWNLOAD_URL":  "https://mdwriters.vercel.app/d/sample",
     "WHATSAPP_URL":  "https://wa.me/2347070335742",
-    "SITE_URL":      "https://mdwriters.com",
-    "REPLY_EMAIL":   "hello@mdwriters.com",
+    "SITE_URL":      "https://mdwriters.vercel.app",
+    "REPLY_EMAIL":   "creative.mdwriters@gmail.com",
     "SENDER_NAME":   "Mustapha Sulaimon",
     "SENDER_ROLE":   "Founder",
     "YEAR":          "2026",
@@ -35,8 +35,8 @@ SAMPLE = {
         "corrections come back within 48 hours."
     ),
     "SIGNOFF_LINE": (
-        "Thank you for trusting me with your mother's recipes. It was a privilege to "
-        "write them down properly."
+        "Thank you for trusting me with these recipes. It was a privilege to write "
+        "them down properly."
     ),
 }
 
