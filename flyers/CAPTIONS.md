@@ -1,8 +1,9 @@
 # Flyer Captions
 
-Both flyers are 1080 x 1350 at 2x (2160 x 2700 px), the one ratio that posts
-uncropped to WhatsApp status, Instagram and a Facebook group. The QR codes were
-tested down to 640px wide, so they still scan after WhatsApp compresses them.
+Both flyers are 1080 x 1350, rendered at 2x (2160 x 2700 px), the one ratio that
+posts uncropped to WhatsApp status, Instagram and a Facebook group. The QR codes
+were decode-tested from 640px wide upward, so they still scan after WhatsApp
+compresses the image.
 
 Rebuild either one with `python build.py`.
 
@@ -10,14 +11,17 @@ Rebuild either one with `python build.py`.
 
 ## 1. Ghostwriting
 
-**flyer-ghostwriting.png** — QR goes to the home page.
+**flyer-ghostwriting.png**, QR goes to the home page.
 
 > Most people have a book in them and no time to write it. That is the whole job.
 >
-> You talk. We write it, design it, and hand you files that are ready to print
-> or upload to Amazon. Not a Word document with a cover stuck on the front, a
-> real book: typeset, with a proper contents page, an index, maps where the book
-> needs them, and a cover built to your exact spine width.
+> You talk. We write it, design it, and hand you files that are ready to print or
+> upload to Amazon. Not a Word document with a cover stuck on the front. A real
+> book: typeset, with a proper contents page, an index, maps where the book needs
+> them, and a cover built to your exact spine width.
+>
+> Your name goes on it. Or a pen name. Or your company's. That part is entirely
+> yours, and nobody ever has to know we were here.
 >
 > Cookbooks. Memoirs. Business books. Guides. Children's books.
 >
@@ -25,7 +29,7 @@ Rebuild either one with `python build.py`.
 > discount kicks in. Corrections are free, always, for as long as it takes.
 >
 > There are four full sample chapters on the site, free to read, so you can see
-> the standard before you spend anything.
+> the standard before you spend a naira.
 >
 > Scan the code or go to mdwriters.vercel.app
 > WhatsApp: wa.me/2347070335742
@@ -34,29 +38,28 @@ Rebuild either one with `python build.py`.
 
 ## 2. Academic Writing And Project Development
 
-**flyer-academic.png** — QR goes to /academic.
+**flyer-academic.png**, QR goes to /academic.
 
-> Final year is two jobs pretending to be one. The write-up, and the thing that
-> has to actually work.
+> From your topic to your defence, whatever your department asks for.
 >
-> Most places do one or the other. You end up with code nobody can explain, or a
-> beautiful document describing a system that does not exist. We do both, from
-> one place, and the two halves are written to match each other.
+> Full write-ups or one chapter at a time. Proposals, literature reviews,
+> questionnaire design, data collection, statistical analysis, referencing,
+> editing and formatting, defence slides, SIWES and SWEP reports, seminar papers.
 >
-> The document: full project write-up, chapter by chapter, proposals, editing
-> and formatting, defence slides, SIWES and SWEP reports.
+> Education, sociology, mass comm, nursing, accounting, business admin,
+> agriculture, law, political science, engineering, computer science, and yours.
+> Four hundred questionnaires or none at all, the work is the same promise.
 >
-> The build: data collection, SPSS, Python or R analysis, web applications,
-> mobile apps and PWAs, machine learning, system documentation.
+> If your project also needs a working system, an app or a trained model, we
+> build that too, and the write-up is made to match what actually runs.
 >
-> No price list, on purpose. A computer science project with a deployed system
-> and a sociology project with four hundred questionnaires are not the same job.
-> Tell us your department, your topic and what your supervisor is asking for,
-> and you get a figure broken into parts, so you can drop anything you would
-> rather do yourself.
+> No price list, on purpose. A project with a deployed system and a project with
+> four hundred respondents are not the same job, and pretending otherwise would
+> mean overcharging one of you. Tell us your department, your topic and what your
+> supervisor is asking for, and you get a figure broken into parts, so you can
+> drop anything you would rather do yourself.
 >
-> Take all of it, or only the part that is holding you up. Chapter by chapter
-> works too, paid as your supervisor returns corrections.
+> Chapter by chapter works too, paid as your supervisor returns corrections.
 >
 > Scan the code or go to mdwriters.vercel.app/academic
 > WhatsApp: wa.me/2347070335742
@@ -65,13 +68,13 @@ Rebuild either one with `python build.py`.
 
 ### Shorter version, for a group where long posts get ignored
 
-> Final year write-up AND the working project, from one place.
+> From your topic to your defence. Every department.
 >
-> Write-ups, proposals, chapter by chapter, editing and formatting, defence
-> slides, SIWES reports. Plus data analysis (SPSS, Python, R), web apps, mobile
-> apps and machine learning projects that actually run.
+> Write-ups, chapter by chapter, proposals, literature reviews, questionnaires,
+> data collection, analysis, referencing, editing, defence slides, SIWES reports.
+> Working systems and apps too, if your project needs one.
 >
 > Quoted by scope, broken into parts, so you only pay for what you need.
-> mdwriters.vercel.app/academic · wa.me/2347070335742
+> mdwriters.vercel.app/academic and wa.me/2347070335742
 >
 > Please share, someone in your class needs this.
