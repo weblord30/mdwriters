@@ -129,7 +129,7 @@ h1 em{font-style:italic;color:#f0c95d;font-weight:700}
 .spacer{flex:1}
 .foot{margin:0 -62px;background:#e9b324;color:#100e0a;
   padding:19px 62px;display:flex;align-items:center;gap:26px}
-.qr{width:174px;height:174px;flex:none;background:#fff;padding:10px;border-radius:3px}
+.qr{width:188px;height:188px;flex:none;background:#fff;padding:10px;border-radius:3px}
 .qr svg{display:block;width:100%;height:100%}
 .fc{flex:1}
 .scan{font-family:'Archivo',sans-serif;font-size:13px;font-weight:800;
@@ -154,12 +154,12 @@ h1 em{font-style:italic;color:#f0c95d;font-weight:700}
 .stage p{font-family:'Archivo',sans-serif;font-size:15px;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;color:#ded5c5;margin-top:13px}
 .offer{margin-top:36px}
-.offer h4{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:800;
-  letter-spacing:.2em;color:#e9b324;text-transform:uppercase;margin-bottom:14px}
-.offer ul{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px 26px}
-.offer li{list-style:none;font-size:20px;line-height:1.35;color:#e4dbcb;
-  padding-left:19px;position:relative}
-.offer li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;
+.offer h4{font-family:'Archivo',sans-serif;font-size:13px;font-weight:800;
+  letter-spacing:.2em;color:#e9b324;text-transform:uppercase;margin-bottom:20px}
+.offer ul{display:grid;grid-template-columns:1fr 1fr;gap:17px 38px}
+.offer li{list-style:none;font-size:25px;line-height:1.3;color:#eee5d4;
+  padding-left:25px;position:relative}
+.offer li::before{content:'';position:absolute;left:0;top:12px;width:8px;height:8px;
   background:#e9b324;transform:rotate(45deg)}
 .build{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;
   font-size:26px;color:#e9b324;margin-top:20px}
@@ -234,11 +234,14 @@ ghost = f'''
 '''
 
 # ============================================================ flyer two
+# Eight, not twelve. Twelve filled the page but nothing stood out, and the list
+# is a reason to call, not an inventory. Referencing, seminar papers and the
+# SIWES reports moved to the caption, where length costs nothing.
 OFFER = [
-    'Full Project Write-Up', 'Chapter By Chapter', 'Proposal Writing',
-    'Literature Review', 'Questionnaire Design', 'Data Collection',
-    'Statistical Analysis', 'Editing &amp; Formatting', 'Referencing &amp; Citations',
-    'Defence Slides', 'SIWES / SWEP Reports', 'Seminar Papers',
+    'Full Project Write-Up', 'Literature Review',
+    'Chapter By Chapter', 'Questionnaire Design',
+    'Proposal Writing', 'Data Collection &amp; Analysis',
+    'Editing &amp; Formatting', 'Defence Slides',
 ]
 
 STAGES = [('1', 'Topic'), ('2', 'Proposal'), ('3', 'Chapters'),
@@ -259,15 +262,11 @@ acad = f"""
 <div class="rail">
   {''.join(f'<div class="stage stage--on"><i>{n}</i><p>{t}</p></div>' for n, t in STAGES)}
 </div>
-<div class="offer" style="margin-top:26px">
+<div class="offer" style="margin-top:32px">
   <h4>What We Take On</h4>
   <ul>{''.join(f'<li>{t}</li>' for t in OFFER)}</ul>
 </div>
-<p class="build">Need a working system, app or model as well? We build that too.</p>
-<p class="depts" style="margin-top:18px;padding-top:17px">Education &middot; Sociology &middot; Mass Comm &middot; Nursing &middot;
-  Accounting &middot; Business Admin &middot; Agriculture &middot; Law &middot;
-  Political Science &middot; Engineering &middot; Computer Science &middot;
-  <b>And Yours</b></p>
+<p class="build">Every department. Need a working system, app or model<br/>as well? We build that too.</p>
 <div class="spacer"></div>
 <div class="strip">
   <div><span class="k">Pricing</span><span class="v">Quoted By Scope
