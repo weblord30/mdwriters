@@ -78,4 +78,24 @@ export function checkPassword(password) {
   return verifyPassword(password, env('ADMIN_PASSWORD_HASH'));
 }
 
+/**
+ * Our own CSRF guard, replacing Astro's built-in checkOrigin (disabled in
+ * astro.config because it misreads the host behind Vercel's proxy and rejects
+ * every real POST). A browser always sends Origin on a cross-site form POST, so
+ * allowlisting our own origins blocks forged requests. A missing Origin (curl,
+ * same-origin navigations on some setups) is allowed; the sameSite:lax session
+ * cookie is the second line of defence on the authed routes.
+ */
+const ALLOWED_ORIGINS = new Set([
+  'https://mdwriters.vercel.app',
+  'http://localhost:4321',
+  'http://127.0.0.1:4321',
+]);
+
+export function sameOrigin(request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  return ALLOWED_ORIGINS.has(origin);
+}
+
 export { COOKIE, env };

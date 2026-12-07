@@ -1,4 +1,4 @@
-import { isAuthed } from '../../../lib/auth.js';
+import { isAuthed, sameOrigin } from '../../../lib/auth.js';
 import { renderDelivery, parseDeliverables } from '../../../lib/mail.js';
 
 export const prerender = false;
@@ -8,6 +8,7 @@ export const prerender = false;
  * Nothing is sent and nothing is shared from here.
  */
 export async function POST({ request, cookies }) {
+  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 });
   if (!isAuthed(cookies)) return new Response('Unauthorised', { status: 401 });
 
   const form = await request.formData();

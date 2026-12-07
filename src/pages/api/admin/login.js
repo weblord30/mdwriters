@@ -1,4 +1,4 @@
-import { checkPassword, setSession, clearSession } from '../../../lib/auth.js';
+import { checkPassword, setSession, clearSession, sameOrigin } from '../../../lib/auth.js';
 
 export const prerender = false;
 
@@ -6,6 +6,8 @@ export const prerender = false;
 const DELAY_MS = 600;
 
 export async function POST({ request, cookies, redirect }) {
+  if (!sameOrigin(request)) return new Response('Forbidden', { status: 403 });
+
   const form = await request.formData();
   const password = form.get('password');
 

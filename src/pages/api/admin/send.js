@@ -1,4 +1,4 @@
-import { isAuthed } from '../../../lib/auth.js';
+import { isAuthed, sameOrigin } from '../../../lib/auth.js';
 import { renderDelivery, parseDeliverables, subjectFor } from '../../../lib/mail.js';
 import { parseDriveId, driveFileInfo, shareWithReader, sendMail, humanSize } from '../../../lib/google.js';
 import { site } from '../../../data/site.js';
@@ -12,6 +12,7 @@ const json = (body, status = 200) =>
   });
 
 export async function POST({ request, cookies }) {
+  if (!sameOrigin(request)) return json({ error: 'Forbidden' }, 403);
   if (!isAuthed(cookies)) return json({ error: 'Unauthorised' }, 401);
 
   const form = await request.formData();

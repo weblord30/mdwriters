@@ -1,4 +1,4 @@
-import { isAuthed } from '../../../lib/auth.js';
+import { isAuthed, sameOrigin } from '../../../lib/auth.js';
 import { authedClient } from '../../../lib/google.js';
 import { renderDelivery, subjectFor } from '../../../lib/mail.js';
 import { sendMail } from '../../../lib/google.js';
@@ -23,6 +23,7 @@ const has = (name) => Boolean(import.meta.env[name] ?? process.env[name]);
  * worth nothing, so this does the round trip.
  */
 export async function POST({ request, cookies }) {
+  if (!sameOrigin(request)) return json({ error: 'Forbidden' }, 403);
   if (!isAuthed(cookies)) return json({ error: 'Unauthorised' }, 401);
 
   const form = await request.formData();

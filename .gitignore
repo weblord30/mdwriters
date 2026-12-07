@@ -22,3 +22,6 @@ _shots/
 
 # vercel local
 .vercel/
+
+.vercel
+.env*
